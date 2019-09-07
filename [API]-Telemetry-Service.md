@@ -5,7 +5,7 @@ This wiki details the telemetry service API's
 
 ``POST /data/v1/telemetry``
 
-## Request parameters
+### Request parameters
 
 * `params/tenant` - Tenant id. **Mandatory**
 * `params/msgid` - Filter by tag. **Mandatory**
@@ -36,7 +36,7 @@ This wiki details the telemetry service API's
   
 API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
 
-## Response
+### Response
 
 Status Code
 
