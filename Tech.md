@@ -1,0 +1,61 @@
+# Introduction
+This wiki details the list of the programming stack (libraries, frameworks, build tools etc) to be used for building the TAPP 2.0. In addition it also lists example projects, references and the dev environment setup details.
+
+# Front End
+
+## UI Framework
+
+The popular web frameworks out there are - Angular, React and VueJs.
+
+While React is a library both Angular and VueJs are full fledged frameworks. For React to be a framework, it needs to be couple with few other libraries like Reduxjs. Angular and React are the most popular, backed by gaints like Google and Facebook and have lot of community support, where as Vuejs is the new kid on the block. Vuejs has been designed to take the best of both Angular (framework capabilities) and React (Virtual DOM) and is slowly growing in numbers. Following are few references that one can go through to understand the comparison between all of them in detail:
+
+1. https://medium.com/@TechMagic/reactjs-vs-angular5-vs-vue-js-what-to-choose-in-2018-b91e028fa91d
+2. https://dzone.com/articles/react-vs-angular-vs-vuejs-a-complete-comparison-gu
+3. https://jsreport.io/the-future-of-javascript-frameworks-looks-very-fast/
+4. https://medium.com/@ajmeyghani/javascript-frameworks-performance-comparison-c566d19ab65b
+
+We would recommend **Angular** for the following reasons:
+
+1. 
+
+----
+
+## Other Frameworks
+
+
+| Type | Framework | Rationale | References |
+|------|-----------|-----------|------------|
+| Theming | Bootstrap  | Bootstrap has consistently been one of the biggest CSS Frameworks there is. It is often de facto framework, especially for Web Developers. The other framework to consider is Semantic UI. Semantic UI takes a unique approach that focuses on writing "human-friendly HTML". In other words, classes are named as closely as possible to how a person would speak. This makes writing HTML intuitive especially for newer developers. However the large ecosystem for bootstrap seals the deal for us  | <ol><li>https://scotch.io/bar-talk/6-popular-css-frameworks-to-use-in-2019</li><li>https://geekflare.com/best-css-frameworks/</li></ol>  |
+| Test Framework | Jasmine, Karma | Jasmine is universally known as the testing framework that is officially recommended by Angular for developers to use. Karma with over 10,000 ⭐️on github is a kind of general use case javascript testing framework. It is framework agnostic so you can describe your tests with Jasmine, Mocha or write a simple adapter for any framework you like. | <ol><li>https://blog.bitsrc.io/top-javascript-testing-frameworks-in-demand-for-2019-90c76e7777e9</li></ol> |
+| Web Framework | ExpressJs | Defacto standard. The 'E' of the MEAN stack denotes express js. Express is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. With a myriad of HTTP utility methods and middleware at your disposal, creating a robust API is quick and easy. The other alternative is "Fastify" which is very minimalistic and performant than ExpressJS | <ol><li>https://medium.com/sharenowtech/there-are-expressjs-alternatives-590d14c58c1c</li></ol> |
+
+# Back End
+
+As discussed, we have decided to go with **python** as the programming language for the backend for the following reasons:
+
+1. It is inline with the architecture principle "ML Centric approach"
+2. Bulk of the backend will consist of ML engine where python is used extensively
+3. One programming language keeps it simpler where the developers can be moved across various components of the backend.
+
+Following are the proposed python libraries/frameworks to be used to build the micro-services
+
+| Type | Framework | Rationale | References |
+|------|-----------|-----------|------------|
+| API  | Flask     | The other alternative considered is Django. Django is a full-stack web framework, whereas Flask is a micro and lightweight web framework. The features provided by Django help developers to build large and complex web applications. On the other hand, Flask accelerates development of simple web applications by providing the required functionality. Also Flask is preferred for micro services run in container services like Kubernets, Docker Swarm for being lightweight with very minimal foot print | <ol><li>https://www.codementor.io/garethdwyer/flask-vs-django-why-flask-might-be-better-4xs7mdf8v </li><li> https://www.educba.com/django-vs-flask/ </li><li> http://www.mindfiresolutions.com/blog/2018/05/flask-vs-django/#targetText=Django%20is%20a%20full%2Dstack,by%20providing%20the%20required%20functionality</li></ol> |
+| Test Framework | unittest | Built-in to the Python library. Alternatives to it is py.test. | <ol><li>https://www.patricksoftwareblog.com/unit-testing-a-flask-application/</li><li>https://wiki.python.org/moin/PythonTestingToolsTaxonomy</li></ol> |
+
+## Example Projects/References
+1. Running Flask on Kubernetes
+    1. https://testdriven.io/blog/running-flask-on-kubernetes/
+    2. https://github.com/testdrivenio/flask-vue-kubernetes
+2. Using Python, Flask and Angular to build modern web applications - https://auth0.com/blog/using-python-flask-and-angular-to-build-modern-apps-part-1/
+3. Testing flask applications
+    1. https://flask.palletsprojects.com/en/1.0.x/testing/
+    2. https://github.com/pallets/flask/tree/1.0.4/examples/tutorial
+4. Example flask app using unittest framework - https://gitlab.com/patkennedy79/flask_recipe_app
+
+
+
+
+
+# Dev Environment
