@@ -14,9 +14,13 @@ While React is a library both Angular and VueJs are full fledged frameworks. For
 3. https://jsreport.io/the-future-of-javascript-frameworks-looks-very-fast/
 4. https://medium.com/@ajmeyghani/javascript-frameworks-performance-comparison-c566d19ab65b
 
-We would recommend **Angular** for the following reasons:
+We would recommend **Angular/Vuejs** for the following reasons:
 
-1. 
+1. Significant lesser learning curve compared to React when coming from the jQuery world since it follows JS within HTML approach.
+2. Being a framework it enforces lot of conventions, which ensures standards across all developers. Essentially ensures that code is maintainable.
+3. Performance is marginally slower compared to React, but is not noticeable/significant to naked eye and on a desktop.
+
+Vuejs would be lighter, simpler and marginally faster than Angular, but Angular edges out Vuejs with its large community of developers and supporters.
 
 ----
 
@@ -41,7 +45,7 @@ Following are the proposed python libraries/frameworks to be used to build the m
 
 | Type | Framework | Rationale | References |
 |------|-----------|-----------|------------|
-| API  | Flask     | The other alternative considered is Django. Django is a full-stack web framework, whereas Flask is a micro and lightweight web framework. The features provided by Django help developers to build large and complex web applications. On the other hand, Flask accelerates development of simple web applications by providing the required functionality. Also Flask is preferred for micro services run in container services like Kubernets, Docker Swarm for being lightweight with very minimal foot print | https://www.codementor.io/garethdwyer/flask-vs-django-why-flask-might-be-better-4xs7mdf8v <br/><br/> https://www.educba.com/django-vs-flask/ <br/><br/> |
+| API  | Flask     | The other alternatives considered are Django. Django is a full-stack web framework, whereas Flask is a micro and lightweight web framework. The features provided by Django help developers to build large and complex web applications. On the other hand, Flask accelerates development of simple web applications by providing the required functionality. Also Flask is preferred for micro services run in container services like Kubernets, Docker Swarm for being lightweight with very minimal foot print. | https://www.codementor.io/garethdwyer/flask-vs-django-why-flask-might-be-better-4xs7mdf8v <br/><br/> https://www.educba.com/django-vs-flask/ <br/><br/> https://medium.com/idealo-tech-blog/falcon-vs-flask-which-one-to-pick-to-create-a-scalable-deep-learning-rest-api-adef647ebdec |
 | Test Framework | unittest | Built-in to the Python library. Alternatives to it is py.test. | https://www.patricksoftwareblog.com/unit-testing-a-flask-application/<br/><br/>https://wiki.python.org/moin/PythonTestingToolsTaxonomy |
 
 ## Example Projects/References
