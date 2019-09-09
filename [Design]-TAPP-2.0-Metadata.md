@@ -20,22 +20,15 @@ So, we divide the "document" data across multiple categories, like general, tech
   * template: template of the document. e.g.: invoice templates used by ABBYY
   * language: 
   * keywords: 
-* Document Data: Details extracted from the document. these fields are relevant for "invoices", supported in the current version. This section of metadata will be made dynamic (using a schema definition, like json-schema) in later versions to support different document types.
-  * issuedOn
-  * invoiceNumber
-  * purchaseOrderNumber
-  * totalAmount
-  * currency
-  * vendorId: reference to the vendor entity
 * Technical
   * mimetype: Mime type of the uploaded document, e.g. application/pdf, image/png, etc
   * size: document file size in bytes
   * checksum
-  * fileUrl: URL of the source document file
+  * uploadUrl: URL of the document file in runtime storage
   * resultUrl: URL of the document processing output file
-  * deepStorageUrl
+  * deepStorageUrl: URL of the document file in deep storage, if pushed to deep storage
 * Lifecycle & Ownership
-  * status: processing status of the document
+  * status: processing status of the document - NEW, PROCESSING, REVIEW, READY, FAILED
   * submittedOn
   * submittedBy
   * lastUpdatedOn
@@ -43,9 +36,20 @@ So, we divide the "document" data across multiple categories, like general, tech
   * lastProcessedOn
   * version
   * tenantId
-  * source
-  * deepStorageEnabled
-  * 
-  * 
+  * allowedForDeepStorage: allow document to be stored in deep storage or not
+  * errors: list of errors, if any, during processing
 * Analytics
+  * pageCount: number of pages in the document
+  * fieldCount
+  * totalProcessingTime
+  * totalCorrections
+  * totalInteractions
+  * totalUserTimeSpent: total time spent by users in correcting the extracted output
 * ProcessingResult
+* Document Data: Details extracted from the document. these fields are relevant for "invoices", supported in the current version. This section of metadata will be made dynamic (using a schema definition, like json-schema) in later versions to support different document types.
+  * issuedOn
+  * invoiceNumber
+  * purchaseOrderNumber
+  * totalAmount
+  * currency
+  * vendorId: reference to the vendor entity
