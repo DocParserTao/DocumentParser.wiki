@@ -1,12 +1,12 @@
 # Introduction
 
-##CreateFolder
+## CreateFolder
 
-##DeleteFolder
+## DeleteFolder
 
-##SetFolderAccess
+## SetFolderAccess
 
-##UploadDocuments
+## UploadDocuments
 
-##DeleteDocuments
+## DeleteDocuments
 
