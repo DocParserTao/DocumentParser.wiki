@@ -46,8 +46,7 @@ So, we divide the "document" data across multiple categories, like general, tech
   * failedPageCount
   * totalCorrections
   * totalInteractions
-  * totalTimeSpent: total time spent by users in preview/review/correcting the extracted output
-  * avgTimeSpent
+  * totalTimeSpent: total time spent in complete workflow of the document
   * totalViews
   * totalProcessingTime: total time in review state
   * totalReviewTime: total time in review state
@@ -97,5 +96,11 @@ TAPP 2.0 platform is multi-tenant, i.e. more than one customer's documents can b
   * totalPagesProcessed
   * failedPagesCount
   * avgConfidenceScore
+  * totalProcessingTime
+  * avgProcessingTime
+  * totalReviewTime
+  * avgReviewTime
+  * totalTimeSpent
+  * avgTimeSpent
 
 ## Vendor
