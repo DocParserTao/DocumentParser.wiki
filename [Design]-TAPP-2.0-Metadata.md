@@ -18,9 +18,34 @@ So, we divide the "document" data across multiple categories, like general, tech
   * thumbnail: thumbnail image of the document
   * documentType: type of the document. in current version, only "invoice" is supported
   * template: template of the document. e.g.: invoice templates used by ABBYY
-* Document Data:
+  * language: 
+  * keywords: 
+* Document Data: Details extracted from the document. these fields are relevant for "invoices", supported in the current version. This section of metadata will be made dynamic (using a schema definition, like json-schema) in later versions to support different document types.
+  * issuedOn
+  * invoiceNumber
+  * purchaseOrderNumber
+  * totalAmount
+  * currency
+  * vendorId: reference to the vendor entity
 * Technical
-  * mimetype: 
-* Lifecycle
-* Ownership
+  * mimetype: Mime type of the uploaded document, e.g. application/pdf, image/png, etc
+  * size: document file size in bytes
+  * checksum
+  * fileUrl: URL of the source document file
+  * resultUrl: URL of the document processing output file
+  * deepStorageUrl
+* Lifecycle & Ownership
+  * status: processing status of the document
+  * submittedOn
+  * submittedBy
+  * lastUpdatedOn
+  * lastUpdatedBy
+  * lastProcessedOn
+  * version
+  * tenantId
+  * source
+  * deepStorageEnabled
+  * 
+  * 
+* Analytics
 * ProcessingResult
