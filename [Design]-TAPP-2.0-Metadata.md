@@ -51,6 +51,7 @@ So, we divide the "document" data across multiple categories, like general, tech
   * totalViews
   * totalProcessingTime: total time in review state
   * totalReviewTime: total time in review state
+  * confidenceScore: overall confidence score of the document processing
 * ProcessingResult
   * processingTime: date & time when the document processing is complete
   * fieldSets
@@ -72,6 +73,29 @@ So, we divide the "document" data across multiple categories, like general, tech
   * vendorId: reference to the vendor entity
 
 ## Tenant (Customer)
+TAPP 2.0 platform is multi-tenant, i.e. more than one customer's documents can be processed in a single installation. E.g.: a tenant could be a client in SAAS type installation or a division/vertical within an organisation in a hosted type installation.
 
+* General
+  * identifier
+  * name
+  * createdOn
+  * createdBy
+  * runtimeStorageLocation
+  * deepStorageLocation
+  * encryptionKeys
+  * processingEngine
+* Subscription
+  * throttleResetDuration: number of days after which the throttling data is reset for the tenant
+  * maxDocuments: maximum number of documents allowed within the throttleResetDuration
+  * totalDocuments: number of documents submitted for processing within the current throttleResetDuration
+  * allowDeepStorage: flag to indicate if all documents from this customer are stored in deep storage
+* Analytics
+  * totalDocumentsSubmitted
+  * totalDocumentsProcessed
+  * failedDocumentsCount
+  * totalPages
+  * totalPagesProcessed
+  * failedPagesCount
+  * avgConfidenceScore
 
 ## Vendor
