@@ -11,7 +11,7 @@ This wiki details the document extraction service API's
 * `filestream` - Byte file stream. **Mandatory**
 * `filename` - Name of the file getting uploaded. **Mandatory**
 * `foldername` - Name of the folder where file is getting uploaded. **Mandatory**
-* `userid` - user id processing the document. **Mandatory**
+* `userid` - user id of the user processing the document. **Mandatory**
 * `params` - Other optional parameters. **Optional**
 
 #### Response parameters
@@ -70,7 +70,7 @@ The response body structure will be :
 #### Request parameters
 
 * `params/tenant` - Tenant id. **Mandatory**
-* `userid` - user id searching documents. **Mandatory**
+* `userid` - user id of the user searching documents. **Mandatory**
 * `DateRange` - Date range. **Mandatory**
 * `searchparams` - search parameters like foldername, filename, status, etc.,. **Optional**
 
@@ -132,12 +132,12 @@ The response body structure will be :
 
 ## View Document
 
-``POST /data/v1/SearchDocument``
+``POST /data/v1/ViewDocument``
 
 #### Request parameters
 
 * `params/tenant` - Tenant id. **Mandatory**
-* `userid` - user id searching documents. **Mandatory**
+* `userid` - user id of the user viewing the document. **Mandatory**
 * `documentid` - Date range. **Mandatory**
 
 #### Response parameters
@@ -149,15 +149,14 @@ The response body structure will be :
 
 ```js
 {
-    "id": "api.extraction.searchdocument", // unique API ID
+    "id": "api.extraction.viewdocument", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
         "userid": "", // requestor's user id
-        "daterange": {"from":"01-09-2019","to":"16-09-2019"}, // Date Range
-        "searchparams": {"status":"processed","filename":"abc*","foldername":"xyz*"}, // Parameters to search for a document
+        "documentid": "100000" // document ID
     }
 }
 ```
@@ -183,6 +182,71 @@ The response body structure will be :
     "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
     "params": {
         "resmsgid": "", // unique response message id (UUID)
+        "status": "", // status of request e.g: successful, failed etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+    "document":{
+         {"documentid":"100000","filename":"abc_1234.pdf","foldername":"abc/xyz","status":"processed"}
+         {"filecontent":<BYTE STREAM>}
+         }
+}
+```
+
+
+## Delete Document
+
+``POST /data/v1/DeleteDocument``
+
+#### Request parameters
+
+* `params/tenant` - Tenant id. **Mandatory**
+* `userid` - user id of the user deleting the document. **Mandatory**
+* `documentid` - Date range. **Mandatory**
+
+#### Response parameters
+* `documentid` - Documents with Document id, File Name, Folder Name, Status, etc., **Mandatory**
+* `docstatus` - Status of the document after deleted ("DELETED", if successful and "None" if failure) **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+
+```js
+{
+    "id": "api.extraction.deletedocument", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "documentid": "100000" // Document ID
+    }
+}
+```
+
+##### Request data in compressed format
+  
+API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
+
+##### Response
+
+Status Code
+
+* 200 : if the request is successful.
+* 401 : In case of Authentication failure.
+* 400 : If the request not following the above structure.
+
+The response body structure will be : 
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "docstatus": "DELETED", // Document status
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
         "errmsg": "" // default English error message
