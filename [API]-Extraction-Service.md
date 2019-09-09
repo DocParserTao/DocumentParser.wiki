@@ -1,5 +1,5 @@
 # Introduction
-This wiki details the telemetry service API's
+This wiki details the document extraction service API's
 
 ## Add Document
 
@@ -8,8 +8,14 @@ This wiki details the telemetry service API's
 ### Request parameters
 
 * `params/tenant` - Tenant id. **Mandatory**
-* `params/msgid` - Filter by tag. **Mandatory**
-* `events` - Telemetry events. **Mandatory**
+* `params/filestream` - Byte file stream. **Mandatory**
+* `userid` - user id processing the document. **Mandatory**
+
+###Response parameters
+* `documentid` - Document id. **Mandatory**
+* `result` - 0 if failure, 1 if success. **Mandatory**
+* `errorcode` - error code if failure. **Optional**
+* `errordescription` - Description of the error. **Optional**
 
 ```js
 {
