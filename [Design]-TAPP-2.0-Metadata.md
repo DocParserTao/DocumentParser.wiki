@@ -28,7 +28,7 @@ So, we divide the "document" data across multiple categories, like general, tech
   * resultUrl: URL of the document processing output file
   * deepStorageUrl: URL of the document file in deep storage, if pushed to deep storage
 * Lifecycle & Ownership
-  * status: processing status of the document - NEW, PROCESSING, REVIEW, READY, FAILED
+  * status: processing status of the document - NEW, PROCESSING, REVIEW, READY, FAILED, REJECTED
   * submittedOn
   * submittedBy
   * lastUpdatedOn
@@ -51,7 +51,17 @@ So, we divide the "document" data across multiple categories, like general, tech
   * totalProcessingTime: total time in review state
   * totalReviewTime: total time in review state
 * ProcessingResult
-  * 
+  * processingTime: date & time when the document processing is complete
+  * fieldSets
+    * fieldName
+    * fieldValue
+    * correctedValue
+    * correctedOn
+    * correctedBy
+    * confidence
+    * boundingBox
+    * pageNumber
+    * notes
 * Document Data: Details extracted from the document. these fields are relevant for "invoices", supported in the current version. This section of metadata will be made dynamic (using a schema/ORM definition) in later versions to support different document types.
   * issuedOn
   * invoiceNumber
