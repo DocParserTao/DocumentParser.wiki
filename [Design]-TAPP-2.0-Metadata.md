@@ -10,7 +10,7 @@ There are many stakeholders for the "document" information:
 
 So, we divide the "document" data across multiple categories, like general, technical, analytics, lifecycle, ownership, etc.
 
-## Document Data
+## Data Structure - Document
 
 * General
   * identifier: unique identifier of the document, auto-generated
