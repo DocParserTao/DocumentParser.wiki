@@ -21,9 +21,9 @@ So, we divide the "document" data across multiple categories, like general, tech
   * language: 
   * keywords: 
 * Technical
-  * mimetype: Mime type of the uploaded document, e.g. application/pdf, image/png, etc
+  * mimetype: mime type of the uploaded document, e.g. application/pdf, image/png, etc
   * size: document file size in bytes
-  * checksum
+  * checksum: checksum value of the file
   * uploadUrl: URL of the document file in runtime storage
   * resultUrl: URL of the document processing output file
   * deepStorageUrl: URL of the document file in deep storage, if pushed to deep storage
@@ -41,12 +41,18 @@ So, we divide the "document" data across multiple categories, like general, tech
 * Analytics
   * pageCount: number of pages in the document
   * fieldCount
-  * totalProcessingTime
+  * processedPageCount
+  * failedPageCount
   * totalCorrections
   * totalInteractions
-  * totalUserTimeSpent: total time spent by users in correcting the extracted output
+  * totalTimeSpent: total time spent by users in preview/review/correcting the extracted output
+  * avgTimeSpent
+  * totalViews
+  * totalProcessingTime: total time in review state
+  * totalReviewTime: total time in review state
 * ProcessingResult
-* Document Data: Details extracted from the document. these fields are relevant for "invoices", supported in the current version. This section of metadata will be made dynamic (using a schema definition, like json-schema) in later versions to support different document types.
+  * 
+* Document Data: Details extracted from the document. these fields are relevant for "invoices", supported in the current version. This section of metadata will be made dynamic (using a schema/ORM definition) in later versions to support different document types.
   * issuedOn
   * invoiceNumber
   * purchaseOrderNumber
