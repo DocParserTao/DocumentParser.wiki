@@ -9,3 +9,18 @@ There are many stakeholders for the "document" information:
 5. RPA tools: document processing result data to be used for further processing
 
 So, we divide the "document" data across multiple categories, like general, technical, analytics, lifecycle, ownership, etc.
+
+## Document Data
+
+* General
+  * identifier: unique identifier of the document, auto-generated
+  * name: name of the document
+  * thumbnail: thumbnail image of the document
+  * documentType: type of the document. in current version, only "invoice" is supported
+  * template: template of the document. e.g.: invoice templates used by ABBYY
+* Document Data:
+* Technical
+  * mimetype: 
+* Lifecycle
+* Ownership
+* ProcessingResult
