@@ -1,1 +1,11 @@
-# Intro
+Document processing is the core of TAPP 2.0 platform and "Document" is the primary entity in all the workflows. As such, the platform needs to capture enough metadata about the "documents" to power its features.
+
+There are many stakeholders for the "document" information:
+
+1. Customers (Owners of the documents): analytics, summaries and insights about documents
+2. App users (Users who submit documents for processing): document processing status, e.g.: whether they need to intervene during document processing
+3. UI Console (UI console application): ownership, technical and processing information of the document to render  various document stages on the UI
+4. ML engine: document information like format, ownership, location, etc to process the document
+5. RPA tools: document processing result data to be used for further processing
+
+So, we divide the "document" data across multiple categories, like general, technical, analytics, lifecycle, ownership, etc.
