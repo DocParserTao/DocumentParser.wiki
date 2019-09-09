@@ -12,7 +12,7 @@ This wiki details the document extraction service API's
 * `userid` - user id processing the document. **Mandatory**
 * `params` - Other optional parameters. **Optional**
 
-####Response parameters
+#### Response parameters
 * `documentid` - Document id. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
