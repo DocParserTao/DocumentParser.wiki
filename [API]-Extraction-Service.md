@@ -5,36 +5,30 @@ This wiki details the document extraction service API's
 
 ``POST /data/v1/AddDocument``
 
-### Request parameters
+#### Request parameters
 
 * `params/tenant` - Tenant id. **Mandatory**
-* `params/filestream` - Byte file stream. **Mandatory**
+* `filestream` - Byte file stream. **Mandatory**
 * `userid` - user id processing the document. **Mandatory**
+* `params` - Other optional parameters. **Optional**
 
-###Response parameters
+####Response parameters
 * `documentid` - Document id. **Mandatory**
-* `result` - 0 if failure, 1 if success. **Mandatory**
-* `errorcode` - error code if failure. **Optional**
-* `errordescription` - Description of the error. **Optional**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
 
 ```js
 {
-    "id": "api.telemetry", // unique API ID
+    "id": "api.extraction.adddocument", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
-        "msgid": "", // unique request message id, UUID, for handling API idempotency
-    },
-    "events":[
-        {
-           // any type of event
-        },
-        {
-            // any type of event
-        }
-    ]
+        "userid": "", // requestor's user id
+        "filestream": "", // byte stream of the file content
+    }
 }
 ```
 
@@ -42,7 +36,7 @@ This wiki details the document extraction service API's
   
 API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
 
-### Response
+##### Response
 
 Status Code
 
@@ -59,7 +53,7 @@ The response body structure will be :
     "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
     "params": {
         "resmsgid": "", // unique response message id (UUID)
-        "msgid": "", // message id of the request
+        "docid": "", // document id of the request
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
         "errmsg": "" // default English error message
