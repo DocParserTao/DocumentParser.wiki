@@ -104,3 +104,6 @@ TAPP 2.0 platform is multi-tenant, i.e. more than one customer's documents can b
   * avgTimeSpent
 
 ## Vendor
+TAPP 2.0 platform captures vendor information from invoices and stores metadata of vendors for each customer. This information is useful for insights & metrics at vendor level, and also can enable custom document processing steps for a vendor in future.
+
+
