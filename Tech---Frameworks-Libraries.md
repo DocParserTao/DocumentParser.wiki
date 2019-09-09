@@ -26,12 +26,27 @@ Vuejs would be lighter, simpler and marginally faster than Angular, but Angular 
 
 ## Other Frameworks
 
+### 1. Theming Framework - Bootstrap
 
-| Type | Framework | Rationale | References |
-|------|-----------|-----------|------------|
-| Theming | Bootstrap  | Bootstrap has consistently been one of the biggest CSS Frameworks there is. It is often de facto framework, especially for Web Developers. The other framework to consider is Semantic UI. Semantic UI takes a unique approach that focuses on writing "human-friendly HTML". In other words, classes are named as closely as possible to how a person would speak. This makes writing HTML intuitive especially for newer developers. However the large ecosystem for bootstrap seals the deal for us  | https://scotch.io/bar-talk/6-popular-css-frameworks-to-use-in-2019<br/><br/>https://geekflare.com/best-css-frameworks/  |
-| Test Framework | Jasmine, Karma | Jasmine is universally known as the testing framework that is officially recommended by Angular for developers to use. Karma with over 10,000 ⭐️on github is a kind of general use case javascript testing framework. It is framework agnostic so you can describe your tests with Jasmine, Mocha or write a simple adapter for any framework you like. | https://blog.bitsrc.io/top-javascript-testing-frameworks-in-demand-for-2019-90c76e7777e9 |
-| Web Framework | ExpressJs | Defacto standard. The 'E' of the MEAN stack denotes express js. Express is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. With a myriad of HTTP utility methods and middleware at your disposal, creating a robust API is quick and easy. The other alternative is "Fastify" which is very minimalistic and performant than ExpressJS | https://medium.com/sharenowtech/there-are-expressjs-alternatives-590d14c58c1c |
+Bootstrap has consistently been one of the biggest CSS Frameworks there is. It is often de facto framework, especially for Web Developers. The other framework to consider is Semantic UI. Semantic UI takes a unique approach that focuses on writing "human-friendly HTML". In other words, classes are named as closely as possible to how a person would speak. This makes writing HTML intuitive especially for newer developers. However the large ecosystem for bootstrap seals the deal for us.
+
+**References**
+1. https://scotch.io/bar-talk/6-popular-css-frameworks-to-use-in-2019
+2. https://geekflare.com/best-css-frameworks/
+
+### 2. Test Framework - Jasmine and Karma
+
+Jasmine is universally known as the testing framework that is officially recommended by Angular for developers to use. Karma with over 10,000 ⭐️on github is a kind of general use case javascript testing framework. It is framework agnostic so you can describe your tests with Jasmine, Mocha or write a simple adapter for any framework you like.
+
+**References**
+1. https://blog.bitsrc.io/top-javascript-testing-frameworks-in-demand-for-2019-90c76e7777e9
+
+### 3. Web Framework - ExpressJS
+
+Defacto standard. The 'E' of the MEAN stack denotes express js. Express is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. With a myriad of HTTP utility methods and middleware at your disposal, creating a robust API is quick and easy. The other alternative is "Fastify" which is very minimalistic and performant than ExpressJS
+
+**References**
+1. https://medium.com/sharenowtech/there-are-expressjs-alternatives-590d14c58c1c
 
 # Back End
 
@@ -43,10 +58,21 @@ As discussed, we have decided to go with **python** as the programming language 
 
 Following are the proposed python libraries/frameworks to be used to build the micro-services
 
-| Type | Framework | Rationale | References |
-|------|-----------|-----------|------------|
-| API  | Flask     | The other alternatives considered are Django. Django is a full-stack web framework, whereas Flask is a micro and lightweight web framework. The features provided by Django help developers to build large and complex web applications. On the other hand, Flask accelerates development of simple web applications by providing the required functionality. Also Flask is preferred for micro services run in container services like Kubernets, Docker Swarm for being lightweight with very minimal foot print. | https://www.codementor.io/garethdwyer/flask-vs-django-why-flask-might-be-better-4xs7mdf8v <br/><br/> https://www.educba.com/django-vs-flask/ <br/><br/> https://medium.com/idealo-tech-blog/falcon-vs-flask-which-one-to-pick-to-create-a-scalable-deep-learning-rest-api-adef647ebdec |
-| Test Framework | unittest | Built-in to the Python library. Alternatives to it is py.test. | https://www.patricksoftwareblog.com/unit-testing-a-flask-application/<br/><br/>https://wiki.python.org/moin/PythonTestingToolsTaxonomy |
+### 1. API - Flask
+
+The other alternatives considered are Django. Django is a full-stack web framework, whereas Flask is a micro and lightweight web framework. The features provided by Django help developers to build large and complex web applications. On the other hand, Flask accelerates development of simple web applications by providing the required functionality. Also Flask is preferred for micro services run in container services like Kubernetes, Docker Swarm for being lightweight with very minimal foot print.
+
+**References**
+1. https://www.codementor.io/garethdwyer/flask-vs-django-why-flask-might-be-better-4xs7mdf8v
+2. https://www.educba.com/django-vs-flask/ <br/><br/> https://medium.com/idealo-tech-blog/falcon-vs-flask-which-one-to-pick-to-create-a-scalable-deep-learning-rest-api-adef647ebdec
+
+### 2. Test Framework - unittest
+
+Built-in to the Python library. Alternatives to it is py.test.
+
+**References**
+1. https://www.patricksoftwareblog.com/unit-testing-a-flask-application/
+2. https://wiki.python.org/moin/PythonTestingToolsTaxonomy
 
 ## Example Projects/References
 1. Running Flask on Kubernetes
@@ -63,3 +89,5 @@ Following are the proposed python libraries/frameworks to be used to build the m
 
 
 # Dev Environment
+
+> TBD
