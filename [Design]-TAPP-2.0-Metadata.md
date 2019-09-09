@@ -18,8 +18,8 @@ So, we divide the "document" data across multiple categories, like general, tech
   * thumbnail: thumbnail image of the document
   * documentType: type of the document. in current version, only "invoice" is supported
   * template: template of the document. e.g.: invoice templates used by ABBYY
-  * language: 
-  * keywords: 
+  * language: language of the document, only "en" (english) is supported in current version
+  * keywords: list of keywords to identify/group documents
 * Technical
   * mimetype: mime type of the uploaded document, e.g. application/pdf, image/png, etc
   * size: document file size in bytes
@@ -70,3 +70,8 @@ So, we divide the "document" data across multiple categories, like general, tech
   * totalAmount
   * currency
   * vendorId: reference to the vendor entity
+
+## Tenant (Customer)
+
+
+## Vendor
