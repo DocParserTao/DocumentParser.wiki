@@ -20,15 +20,88 @@
 * `errmsg` - Description of the error. **Optional**
 
 ## DeleteFolder
+``POST /data/v1/DeleteFolder``
 
-## ViewFolders
+#### Request parameters
+
+* `params/tenant` - Tenant id. **Mandatory**
+* `params/userid` - user id of the user processing the document. **Mandatory**
+* `folderurl` - URL of the folder. **Mandatory**
+
+#### Response parameters
+* `deletestatus` - success/failure. **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+
+## GetFolderURL
+``POST /data/v1/GetFolderURL``
+
+#### Request parameters
+* `params/tenant` - Tenant id. **Mandatory**
+* `params/userid` - user id of the user processing the document. **Mandatory**
+* `folderpath` - UNC path of the folder. **Mandatory**
+
+#### Response parameters
+* `folderurl` - URL of the folder. **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+
+## GetChildren
+``POST /data/v1/GetChildren``
+
+#### Request parameters
+* `params/tenant` - Tenant id. **Mandatory**
+* `params/userid` - user id of the user processing the document. **Mandatory**
+* `folderurl` - URL of the folder. **Mandatory**
+
+#### Response parameters
+* `folderpathlist` - A list of UNC paths of the input folder's children e.g. if B and C are children of A (A is root), then if A is given as input, o/p will be [A/B, A/C] . **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+
+## GetSibling
+``POST /data/v1/GetSibling``
+
+#### Request parameters
+* `params/tenant` - Tenant id. **Mandatory**
+* `params/userid` - user id of the user processing the document. **Mandatory**
+* `folderurl` - URL of the folder. **Mandatory**
+
+#### Response parameters
+* `folderpathlist` - A list of UNC paths of the input folder's siblings e.g. if B,C are children of A (A is root), then if B is given as input, o/p will be [A/C]. **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+
+## GetParents
+``POST /data/v1/GetParents``
+
+#### Request parameters
+* `params/tenant` - Tenant id. **Mandatory**
+* `params/userid` - user id of the user processing the document. **Mandatory**
+* `folderurl` - URL of the folder. **Mandatory**
+
+#### Response parameters
+* `folderpath` - A UNC path of the entire branch consisting of it's parents e.g. if C is child of B is chile of A (A is root), then if C is given as input, o/p will be [A/B/C]. **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+
 
 ## SetFolderAccess
+``POST /data/v1/SetFolderAccess``
 
-## UploadDocuments
+#### Request parameters
+* `params/tenant` - Tenant id. **Mandatory**
+* `params/userid` - user id of the user processing the document. **Mandatory**
+* `folderurl` - URL of the folder. **Mandatory**
+* `ACL` - A list that contains user ID, read/write access to the user. **Mandatory**
 
-## DeleteDocuments
+#### Response parameters
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
 
-## ViewDocuments
-
-## SearchDocuments
