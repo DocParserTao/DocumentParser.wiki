@@ -1,4 +1,4 @@
-Document processing is the core of TAPP 2.0 platform and "Document" is the primary entity in all the workflows. As such, the platform needs to capture enough metadata about the "documents" to power its features.
+Document processing is the core of TAPP 2.0 platform and "Document" is the primary entity in all the workflows. The platform needs to capture enough metadata about the "documents" to power its features.
 
 There are many stakeholders for the "document" information:
 
