@@ -9,6 +9,8 @@ This wiki details the document extraction service API's
 
 * `params/tenant` - Tenant id. **Mandatory**
 * `filestream` - Byte file stream. **Mandatory**
+* `filename` - Name of the file getting uploaded. **Mandatory**
+* `foldername` - Name of the folder where file is getting uploaded. **Mandatory**
 * `userid` - user id processing the document. **Mandatory**
 * `params` - Other optional parameters. **Optional**
 
@@ -58,5 +60,72 @@ The response body structure will be :
         "err": "", // error code if any
         "errmsg": "" // default English error message
     }
+}
+```
+
+## Search Document
+
+``POST /data/v1/SearchDocument``
+
+#### Request parameters
+
+* `params/tenant` - Tenant id. **Mandatory**
+* `userid` - user id searching documents. **Mandatory**
+* `DateRange` - Date range. **Mandatory**
+* `searchparams` - search parameters like foldername, filename, status, etc.,. **Optional**
+
+#### Response parameters
+* `documents` - List of documents with Document id, File Name, Folder Name, Status. **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+
+```js
+{
+    "id": "api.extraction.searchdocument", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "daterange": {"from":"01-09-2019","to":"16-09-2019"}, // Date Range
+        "searchparams": {"status":"processed","filename":"abc*","foldername":"xyz*"}, // Parameters to search for a document
+    }
+}
+```
+
+##### Request data in compressed format
+  
+API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
+
+##### Response
+
+Status Code
+
+* 200 : if the request is successful.
+* 401 : In case of Authentication failure.
+* 400 : If the request not following the above structure.
+
+The response body structure will be : 
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "status": "", // status of request e.g: successful, failed etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+    "documents":{
+         [
+               {"documentid":"100000","filename":"abc_1234.pdf","foldername":"abc/xyz","status":"processed"},
+               {"documentid":"100001","filename":"abc_7789.pdf","foldername":"abc/xyz","status":"processed"},
+               {"documentid":"100002","filename":"abc_3412.pdf","foldername":"abc/xyz","status":"processed"},
+         ]
+         }
 }
 ```
