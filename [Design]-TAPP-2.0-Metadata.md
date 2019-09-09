@@ -27,6 +27,7 @@ So, we divide the "document" data across multiple categories, like general, tech
   * uploadUrl: URL of the document file in runtime storage
   * resultUrl: URL of the document processing output file
   * deepStorageUrl: URL of the document file in deep storage, if pushed to deep storage
+  * processingEngine: Processing engine used to process the document, e.g.: ABBYY
 * Lifecycle & Ownership
   * status: processing status of the document - NEW, PROCESSING, REVIEW, READY, FAILED, REJECTED
   * submittedOn
