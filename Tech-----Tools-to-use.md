@@ -48,6 +48,8 @@ Defacto standard. The 'E' of the MEAN stack denotes express js. Express is a min
 **References**
 1. https://medium.com/sharenowtech/there-are-expressjs-alternatives-590d14c58c1c
 
+### 4. Build - Gulp and Webpack
+
 # Back End
 
 As discussed, we have decided to go with **python** as the programming language for the backend for the following reasons:
@@ -90,4 +92,10 @@ Built-in to the Python library. Alternatives to it is py.test.
 
 # Dev Environment
 
-> TBD
+| Type | Recommended Tool |
+|------|------------------|
+| Git  | SourceTree       |
+| IDE for python | Visual Studio Code & Spyder   |
+| IDE for Javascript  | Visual Studio Code  |
+| VS Code Extensions| <ol><li>**Prettier** - For code formatting</li><li>** ESLint** - For code linting</li><li>** ESLint** VS Code debugger - For debugging</li></ol> |
+| REST Client | Postman |
