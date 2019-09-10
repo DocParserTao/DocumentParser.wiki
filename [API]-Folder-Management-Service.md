@@ -105,3 +105,16 @@
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
 
+## GetFolderAccess
+``POST /folder/v1/getaccess``
+
+#### Request parameters
+* `params/tenant` - Tenant id. **Mandatory**
+* `params/userid` - user id of the user processing the document. **Mandatory**
+* `folderurl` - URL of the folder. **Mandatory**
+
+#### Response parameters
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+* `ACL` - A list that contains user ID, read/write access to the user. **Mandatory**
