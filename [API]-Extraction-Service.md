@@ -3,19 +3,21 @@ This wiki details the document extraction service API's
 
 ## Add Document
 
-``POST /data/v1/AddDocument``
+``POST /document/v1/add``
+This will also trigger the extraction process for the document
 
 #### Request parameters
-
 * `params/tenant` - Tenant id. **Mandatory**
 * `filestream` - Byte file stream. **Mandatory**
 * `filename` - Name of the file getting uploaded. **Mandatory**
-* `foldername` - Name of the folder where file is getting uploaded. **Mandatory**
+* `folderurl` - URL of the folder where the document should be uploaded. **Mandatory**
 * `userid` - user id of the user processing the document. **Mandatory**
 * `params` - Other optional parameters. **Optional**
 
 #### Response parameters
 * `documentid` - Document id. **Mandatory**
+* `extractstatus` - extraction status of the document. **Mandatory**
+* `documenttype` - Type of the document (Invoice or Receipt or PO). **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
@@ -35,13 +37,11 @@ This wiki details the document extraction service API's
 ```
 
 ##### Request data in compressed format
-  
 API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
 
 ##### Response
 
 Status Code
-
 * 200 : if the request is successful.
 * 401 : In case of Authentication failure.
 * 400 : If the request not following the above structure.
@@ -65,10 +65,9 @@ The response body structure will be :
 
 ## Search Document
 
-``POST /data/v1/SearchDocument``
+``POST /document/v1/search``
 
 #### Request parameters
-
 * `params/tenant` - Tenant id. **Mandatory**
 * `userid` - user id of the user searching documents. **Mandatory**
 * `DateRange` - Date range. **Mandatory**
@@ -95,14 +94,9 @@ The response body structure will be :
 }
 ```
 
-##### Request data in compressed format
-  
-API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
-
 ##### Response
 
 Status Code
-
 * 200 : if the request is successful.
 * 401 : In case of Authentication failure.
 * 400 : If the request not following the above structure.
@@ -132,10 +126,9 @@ The response body structure will be :
 
 ## View Document
 
-``POST /data/v1/ViewDocument``
+``POST /document/v1/view``
 
 #### Request parameters
-
 * `params/tenant` - Tenant id. **Mandatory**
 * `userid` - user id of the user viewing the document. **Mandatory**
 * `documentid` - Date range. **Mandatory**
@@ -161,14 +154,12 @@ The response body structure will be :
 }
 ```
 
-##### Request data in compressed format
-  
-API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
+##### Response data in compressed format
+API server support sending/receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
 
 ##### Response
 
 Status Code
-
 * 200 : if the request is successful.
 * 401 : In case of Authentication failure.
 * 400 : If the request not following the above structure.
@@ -196,7 +187,7 @@ The response body structure will be :
 
 ## Delete Document
 
-``POST /data/v1/DeleteDocument``
+``POST /document/v1/delete``
 
 #### Request parameters
 
@@ -205,7 +196,7 @@ The response body structure will be :
 * `documentid` - Date range. **Mandatory**
 
 #### Response parameters
-* `documentid` - Documents with Document id, File Name, Folder Name, Status, etc., **Mandatory**
+* `documentid` - deleted document id **Mandatory**
 * `docstatus` - Status of the document after deleted ("DELETED", if successful and "None" if failure) **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
@@ -225,14 +216,9 @@ The response body structure will be :
 }
 ```
 
-##### Request data in compressed format
-  
-API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
-
 ##### Response
 
 Status Code
-
 * 200 : if the request is successful.
 * 401 : In case of Authentication failure.
 * 400 : If the request not following the above structure.
@@ -249,17 +235,15 @@ The response body structure will be :
         "docstatus": "DELETED", // Document status
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
-        "errmsg": "" // default English error message
+        "errmsg": "", // default English error message
+        "documentid": "100000"
     }
-    "document":{
-         {"documentid":"100000","filename":"abc_1234.pdf","foldername":"abc/xyz","status":"processed"}
-         {"filecontent":<BYTE STREAM>}
-         }
 }
 ```
+
 ## GetExtractionResult
 
-``POST /data/v1/GetExtractionResult``
+``POST /extraction/v1/getresult``
 
 #### Request parameters
 
@@ -268,7 +252,7 @@ The response body structure will be :
 * `documentid` - Date range. **Mandatory**
 
 #### Response parameters
-* `documentid` - Documents with Document id, File Name, Folder Name, Status, etc., **Mandatory**
+* `documentid` - document id of the document **Mandatory**
 * `docstatus` - Status of the document **Mandatory**
 * `Result` - A JSON giving named entities and their values **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
@@ -289,14 +273,9 @@ The response body structure will be :
 }
 ```
 
-##### Request data in compressed format
-  
-API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
-
 ##### Response
 
 Status Code
-
 * 200 : if the request is successful.
 * 401 : In case of Authentication failure.
 * 400 : If the request not following the above structure.
@@ -322,7 +301,7 @@ The response body structure will be :
 ```
 ## UpdateDocumentResult
 
-``POST /data/v1/UpdateDocumentResult``
+``POST /extraction/v1/updateresult``
 
 #### Request parameters
 
@@ -355,14 +334,9 @@ The response body structure will be :
 }
 ```
 
-##### Request data in compressed format
-  
-API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
-
 ##### Response
 
 Status Code
-
 * 200 : if the request is successful.
 * 401 : In case of Authentication failure.
 * 400 : If the request not following the above structure.
