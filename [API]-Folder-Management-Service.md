@@ -103,7 +103,6 @@ The response body structure will be :
 }
 ```
 
-
 ## GetFolderURL
 ``POST /folder/v1/geturl``
 
@@ -243,7 +242,7 @@ The response body structure will be :
 
 ```js
 {
-    "id": "api.folder.getsibling", // unique API ID
+    "id": "api.folder.getparents", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
@@ -268,8 +267,8 @@ The response body structure will be :
     "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
     "params": {
         "resmsgid": "", // unique response message id (UUID)
-        "folderpath": "A/B/C/D/E", // Status whether delete is successful or failure
-        "status": "", // status of request e.g: successful, failed etc
+        "folderpath": "A/B/C/D/E", // Path of the branch that gives all parents 
+        "status": "", // status of request e.g: successful, failed, etc
         "err": "", // error code if any
         "errmsg": "" // default English error message
     }
@@ -285,10 +284,41 @@ The response body structure will be :
 * `folderurl` - URL of the folder. **Mandatory**
 * `ACL` - A list that contains user ID, read/write access to the user. **Mandatory**
 
+```js
+{
+    "id": "api.folder.setaccess", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "folderurl": "" // URL of the folder
+    }
+    {"ACL":[{"userid":"10000","access":"read"},{"userid":"12323","access":"write"}]}
+}
+```
+
 #### Response parameters
+* `accessstatus` - 0 if failure, 1 if success. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "accessstatus": "Success" or "Failure", // Status of setting access
+        "status": "", // status of request e.g: successful, failed, etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+}
+```
 
 ## GetFolderAccess
 ``POST /folder/v1/getaccess``
@@ -298,8 +328,37 @@ The response body structure will be :
 * `params/userid` - user id of the user processing the document. **Mandatory**
 * `folderurl` - URL of the folder. **Mandatory**
 
+```js
+{
+    "id": "api.folder.getaccess", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "folderurl": "" // URL of the folder
+    }
+}
+```
+
 #### Response parameters
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
 * `ACL` - A list that contains user ID, read/write access to the user. **Mandatory**
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "status": "", // status of request e.g: successful, failed, etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+    {"ACL":[{"userid":"10000","access":"read"},{"userid":"12323","access":"write"}]}
+}
+```
