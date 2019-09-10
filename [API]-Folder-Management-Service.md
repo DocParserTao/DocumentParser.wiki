@@ -64,16 +64,45 @@ The response body structure will be :
 ``POST /folder/v1/delete``
 
 #### Request parameters
-
 * `params/tenant` - Tenant id. **Mandatory**
 * `params/userid` - user id of the user processing the document. **Mandatory**
 * `folderurl` - URL of the folder. **Mandatory**
+
+```js
+{
+    "id": "api.folder.delete", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "folderurl": "" // name of the folder
+    }
+}
+```
 
 #### Response parameters
 * `deletestatus` - success/failure. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "deletestatus": "", // Status whether delete is successful or failure
+        "status": "", // status of request e.g: successful, failed etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+}
+```
+
 
 ## GetFolderURL
 ``POST /folder/v1/geturl``
