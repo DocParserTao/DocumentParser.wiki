@@ -1,7 +1,7 @@
 # Introduction
 
 ## CreateFolder
-``POST /data/v1/CreateFolder``
+``POST /folder/v1/create``
 
 #### Request parameters
 
@@ -20,7 +20,7 @@
 * `errmsg` - Description of the error. **Optional**
 
 ## DeleteFolder
-``POST /data/v1/DeleteFolder``
+``POST /folder/v1/delete``
 
 #### Request parameters
 
@@ -35,7 +35,7 @@
 * `errmsg` - Description of the error. **Optional**
 
 ## GetFolderURL
-``POST /data/v1/GetFolderURL``
+``POST /folder/v1/geturl``
 
 #### Request parameters
 * `params/tenant` - Tenant id. **Mandatory**
@@ -49,7 +49,7 @@
 * `errmsg` - Description of the error. **Optional**
 
 ## GetChildren
-``POST /data/v1/GetChildren``
+``POST /folder/v1/getchildren``
 
 #### Request parameters
 * `params/tenant` - Tenant id. **Mandatory**
@@ -63,7 +63,7 @@
 * `errmsg` - Description of the error. **Optional**
 
 ## GetSibling
-``POST /data/v1/GetSibling``
+``POST /folder/v1/getsibling``
 
 #### Request parameters
 * `params/tenant` - Tenant id. **Mandatory**
@@ -77,7 +77,7 @@
 * `errmsg` - Description of the error. **Optional**
 
 ## GetParents
-``POST /data/v1/GetParents``
+``POST /folder/v1/getparents``
 
 #### Request parameters
 * `params/tenant` - Tenant id. **Mandatory**
@@ -92,7 +92,7 @@
 
 
 ## SetFolderAccess
-``POST /data/v1/SetFolderAccess``
+``POST /folder/v1/setaccess``
 
 #### Request parameters
 * `params/tenant` - Tenant id. **Mandatory**
