@@ -112,11 +112,40 @@ The response body structure will be :
 * `params/userid` - user id of the user processing the document. **Mandatory**
 * `folderpath` - UNC path of the folder. **Mandatory**
 
+```js
+{
+    "id": "api.folder.geturl", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "folderpath": "" // path of the folder
+    }
+}
+```
+
 #### Response parameters
 * `folderurl` - URL of the folder. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "folderurl": "", // Status whether delete is successful or failure
+        "status": "", // status of request e.g: successful, failed etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+}
+```
 
 ## GetChildren
 ``POST /folder/v1/getchildren``
@@ -126,11 +155,40 @@ The response body structure will be :
 * `params/userid` - user id of the user processing the document. **Mandatory**
 * `folderurl` - URL of the folder. **Mandatory**
 
+```js
+{
+    "id": "api.folder.getchildren", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "folderurl": "" // URL of the folder
+    }
+}
+```
+
 #### Response parameters
 * `folderpathlist` - A list of UNC paths of the input folder's children e.g. if B and C are children of A (A is root), then if A is given as input, o/p will be [A/B, A/C] . **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "folderpathlist": {["path":"A/B","path":"A/C"]}, // Status whether delete is successful or failure
+        "status": "", // status of request e.g: successful, failed etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+}
+```
 
 ## GetSibling
 ``POST /folder/v1/getsibling``
@@ -140,11 +198,40 @@ The response body structure will be :
 * `params/userid` - user id of the user processing the document. **Mandatory**
 * `folderurl` - URL of the folder. **Mandatory**
 
+```js
+{
+    "id": "api.folder.getsibling", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "folderurl": "" // URL of the folder
+    }
+}
+```
+
 #### Response parameters
 * `folderpathlist` - A list of UNC paths of the input folder's siblings e.g. if B,C are children of A (A is root), then if B is given as input, o/p will be [A/C]. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "folderpathlist": {["path":"A/B","path":"A/C"]}, // Status whether delete is successful or failure
+        "status": "", // status of request e.g: successful, failed etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+}
+```
 
 ## GetParents
 ``POST /folder/v1/getparents``
@@ -154,12 +241,40 @@ The response body structure will be :
 * `params/userid` - user id of the user processing the document. **Mandatory**
 * `folderurl` - URL of the folder. **Mandatory**
 
+```js
+{
+    "id": "api.folder.getsibling", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "folderurl": "" // URL of the folder
+    }
+}
+```
+
 #### Response parameters
 * `folderpath` - A UNC path of the entire branch consisting of it's parents e.g. if C is child of B is chile of A (A is root), then if C is given as input, o/p will be [A/B/C]. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
 
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "folderpath": "A/B/C/D/E", // Status whether delete is successful or failure
+        "status": "", // status of request e.g: successful, failed etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+}
+```
 
 ## SetFolderAccess
 ``POST /folder/v1/setaccess``
