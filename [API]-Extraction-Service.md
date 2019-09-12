@@ -7,24 +7,20 @@ This wiki details the document extraction service API's
 This will also trigger the extraction process for the document
 
 #### Request parameters
-* `params/tenant` - Tenant id. **Mandatory**
-* `filestream` - Byte file stream. **Mandatory**
-* `filename` - Name of the file getting uploaded. **Mandatory**
-* `folderurl` - URL of the folder where the document should be uploaded. **Mandatory**
-* `userid` - user id of the user processing the document. **Mandatory**
-* `params` - Other optional parameters. **Optional**
+* `tenant` - Tenant id. **Mandatory**
+* `userId` - user id of the user processing the document. **Mandatory**
+* `url` - Signed URL from container. **Mandatory**
+* `fileName` - Name of the file getting uploaded. **Mandatory**
 
 #### Response parameters
-* `documentid` - Document id. **Mandatory**
-* `extractstatus` - extraction status of the document. **Mandatory**
-* `documenttype` - Type of the document (Invoice or Receipt or PO). **Mandatory**
+* `documentId` - Document id. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
-* `errmsg` - Description of the error. **Optional**
+* `errMsg` - Description of the error. **Optional**
 
 ```js
 {
-    "id": "api.extraction.adddocument", // unique API ID
+    "id": "api.extraction.addDocument", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
@@ -35,9 +31,6 @@ This will also trigger the extraction process for the document
     }
 }
 ```
-
-##### Request data in compressed format
-API server support receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
 
 ##### Response
 
@@ -55,42 +48,49 @@ The response body structure will be :
     "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
     "params": {
         "resmsgid": "", // unique response message id (UUID)
-        "docid": "", // document id of the request
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
         "errmsg": "" // default English error message
     }
+    "result":{"docId": "ABC1212" // unique document id}
 }
 ```
 
 ## Search Document
-
 ``POST /document/v1/search``
 
 #### Request parameters
-* `params/tenant` - Tenant id. **Mandatory**
-* `userid` - user id of the user searching documents. **Mandatory**
-* `DateRange` - Date range. **Mandatory**
-* `searchparams` - search parameters like foldername, filename, status, etc.,. **Optional**
+* `tenant` - Tenant id. **Mandatory**
+* `userId` - user id of the user searching documents. **Mandatory**
+* `request/filter` - Uploaded Date, Updated Date, Vendor ID, status **Optional**
+* `request/sortBy` - Uploaded Date OR Last Updated Date OR status **Optional**
+* `request/limit` - # of records **Optional**
+* `request/offset` - used for pagination **Optional**
+* `request/fields` - What metadata to be returned **Optional**
 
 #### Response parameters
-* `documents` - List of documents with Document id, File Name, Folder Name, Status. **Mandatory**
+* `result/documents` - List of documents with Document id, File Name, Status. **Mandatory**
+* `result/count` - # of documents. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
-* `errmsg` - Description of the error. **Optional**
+* `errMsg` - Description of the error. **Optional**
 
 ```js
 {
-    "id": "api.extraction.searchdocument", // unique API ID
+    "id": "api.document.search", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
-        "userid": "", // requestor's user id
-        "daterange": {"from":"01-09-2019","to":"16-09-2019"}, // Date Range
-        "searchparams": {"status":"processed","filename":"abc*","foldername":"xyz*"}, // Parameters to search for a document
-    }
+        "userid": "" // requestor's user id
+         }
+     "request":
+     {"filter":{filters},
+     "sortBy":...,
+     "limit":...,
+     ""
+     }
 }
 ```
 
@@ -124,38 +124,33 @@ The response body structure will be :
 }
 ```
 
-## View Document
-
-``POST /document/v1/view``
+## Get Document
+``POST /document/v1/get``
 
 #### Request parameters
-* `params/tenant` - Tenant id. **Mandatory**
+* `tenant` - Tenant id. **Mandatory**
 * `userid` - user id of the user viewing the document. **Mandatory**
-* `documentid` - Date range. **Mandatory**
+* `request/documentId` - Date range. **Mandatory**
+* `request/fields` - What metadata to be returned **Optional**
 
 #### Response parameters
-* `document` - Documents with Document id, File Name, Folder Name, Status, etc., **Mandatory**
-* `filecontent` - Byte Stream using which the actual document can be reproduced as is. **Mandatory**
+* `result/document` - Documents with requested meta data **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
 * `errmsg` - Description of the error. **Optional**
 
 ```js
 {
-    "id": "api.extraction.viewdocument", // unique API ID
+    "id": "api.document.get", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
-        "userid": "", // requestor's user id
-        "documentid": "100000" // document ID
+        "userId": "" // requestor's user id
     }
 }
 ```
-
-##### Response data in compressed format
-API server support sending/receiving compressed data (gzip). To enable this, the client should set **``Content-Encoding``** header as **``gzip``** while sending compressed data. So that the server can identify whether the data in compressed format or not.
 
 ##### Response
 
@@ -184,34 +179,29 @@ The response body structure will be :
 }
 ```
 
-
-## Delete Document
-
-``POST /document/v1/delete``
+## Discard Document
+``POST /document/v1/discard``
 
 #### Request parameters
-
-* `params/tenant` - Tenant id. **Mandatory**
-* `userid` - user id of the user deleting the document. **Mandatory**
-* `documentid` - Date range. **Mandatory**
+* `tenant` - Tenant id. **Mandatory**
+* `userId` - user id of the user deleting the document. **Mandatory**
+* `request/documentId` - Date range. **Mandatory**
 
 #### Response parameters
-* `documentid` - deleted document id **Mandatory**
-* `docstatus` - Status of the document after deleted ("DELETED", if successful and "None" if failure) **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
-* `errmsg` - Description of the error. **Optional**
+* `errMsg` - Description of the error. **Optional**
 
 ```js
 {
-    "id": "api.extraction.deletedocument", // unique API ID
+    "id": "api.document.discard", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
         "userid": "", // requestor's user id
-        "documentid": "100000" // Document ID
+        "documentId": "100000" // Document ID
     }
 }
 ```
@@ -224,7 +214,6 @@ Status Code
 * 400 : If the request not following the above structure.
 
 The response body structure will be : 
-
 ```js
 {
     "id": "", // unique API ID
@@ -232,36 +221,30 @@ The response body structure will be :
     "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
     "params": {
         "resmsgid": "", // unique response message id (UUID)
-        "docstatus": "DELETED", // Document status
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
-        "errmsg": "", // default English error message
-        "documentid": "100000"
+        "errmsg": "" // default English error message
     }
 }
 ```
 
-## GetExtractionResult
-
-``POST /extraction/v1/getresult``
+## UpdateDocumentResult
+``POST /document/v1/result/update``
 
 #### Request parameters
-
-* `params/tenant` - Tenant id. **Mandatory**
+* `tenant` - Tenant id. **Mandatory**
 * `userid` - user id of the user deleting the document. **Mandatory**
 * `documentid` - Date range. **Mandatory**
+* `request/results` - A JSON giving named entities and their values as corrected by the user **Mandatory**
 
 #### Response parameters
-* `documentid` - document id of the document **Mandatory**
-* `docstatus` - Status of the document **Mandatory**
-* `Result` - A JSON giving named entities and their values **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
-* `errmsg` - Description of the error. **Optional**
+* `errMsg` - Description of the error. **Optional**
 
 ```js
 {
-    "id": "api.extraction.getextractionresult", // unique API ID
+    "id": "api.extraction.updatedocumentresult", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
@@ -270,6 +253,8 @@ The response body structure will be :
         "userid": "", // requestor's user id
         "documentid": "100000" // Document ID
     }
+    "updaterequest":
+         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
 }
 ```
 
@@ -299,24 +284,77 @@ The response body structure will be :
          {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
 }
 ```
-## UpdateDocumentResult
 
-``POST /extraction/v1/updateresult``
+## AcceptDocumentResult
+``POST /document/v1/result/accept``
 
 #### Request parameters
-
-* `params/tenant` - Tenant id. **Mandatory**
+* `tenant` - Tenant id. **Mandatory**
 * `userid` - user id of the user deleting the document. **Mandatory**
 * `documentid` - Date range. **Mandatory**
-* `updaterequest` - A JSON giving named entities and their values as corrected by the user **Mandatory**
+* `request/results` - A JSON giving named entities and their values as corrected by the user **Mandatory**
 
 #### Response parameters
-* `documentid` - Documents with Document id, File Name, Folder Name, Status, etc., **Mandatory**
-* `docstatus` - Status of the document **Mandatory**
-* `result` - A JSON giving named entities and their values as corrected by the user **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
 * `err` - error code if failure. **Optional**
-* `errmsg` - Description of the error. **Optional**
+* `errMsg` - Description of the error. **Optional**
+
+```js
+{
+    "id": "api.extraction.updatedocumentresult", // unique API ID
+    "ver": "1.0", // API version
+    "ts": 1567842942000, //timestamp in epoch format
+    "params": {
+        "tenant": "", // id of the tenant
+        "did": "", // device id
+        "userid": "", // requestor's user id
+        "documentid": "100000" // Document ID
+    }
+    "updaterequest":
+         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
+}
+```
+
+##### Response
+
+Status Code
+* 200 : if the request is successful.
+* 401 : In case of Authentication failure.
+* 400 : If the request not following the above structure.
+
+The response body structure will be : 
+
+```js
+{
+    "id": "", // unique API ID
+    "ver": "", // API version
+    "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
+    "params": {
+        "resmsgid": "", // unique response message id (UUID)
+        "documentid":"", // ID of the document
+        "docstatus": "", // Document status
+        "status": "", // status of request e.g: successful, failed etc
+        "err": "", // error code if any
+        "errmsg": "" // default English error message
+    }
+    "result":
+         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
+}
+```
+
+## RejectDocumentResult
+``POST /document/v1/result/accept``
+
+#### Request parameters
+* `tenant` - Tenant id. **Mandatory**
+* `userid` - user id of the user deleting the document. **Mandatory**
+* `documentid` - Date range. **Mandatory**
+* `request/results` - A JSON giving named entities and their values as corrected by the user **Mandatory**
+
+#### Response parameters
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errMsg` - Description of the error. **Optional**
 
 ```js
 {
