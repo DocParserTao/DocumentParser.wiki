@@ -241,7 +241,6 @@ This will also trigger the extraction process for the document
 * `errMsg` - Description of the error. **Optional**
 
 ##### Response
-
 ```js
 {
     "id": "", // unique API ID
@@ -262,38 +261,29 @@ This will also trigger the extraction process for the document
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
 * `userid` - user id of the user deleting the document. **Mandatory**
-* `documentid` - Date range. **Mandatory**
-* `request/results` - A JSON giving named entities and their values as corrected by the user **Mandatory**
-
-#### Response parameters
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errMsg` - Description of the error. **Optional**
+* `request/documentId` - Unique ID of the document. **Mandatory**
 
 ```js
 {
-    "id": "api.extraction.updatedocumentresult", // unique API ID
+    "id": "api.document.result.accept", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
-        "userid": "", // requestor's user id
-        "documentid": "100000" // Document ID
+        "userid": "" // Requestor's user id
     }
-    "updaterequest":
-         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
+    "request":
+    {
+    "documentId":"ABCDSD2323232" // Unique ID of the document
 }
 ```
+#### Response parameters
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errMsg` - Description of the error. **Optional**
 
 ##### Response
-
-Status Code
-* 200 : if the request is successful.
-* 401 : In case of Authentication failure.
-* 400 : If the request not following the above structure.
-
-The response body structure will be : 
 
 ```js
 {
@@ -302,55 +292,43 @@ The response body structure will be :
     "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
     "params": {
         "resmsgid": "", // unique response message id (UUID)
-        "documentid":"", // ID of the document
-        "docstatus": "", // Document status
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
         "errmsg": "" // default English error message
     }
-    "result":
-         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
 }
 ```
 
 ## RejectDocumentResult
-``POST /document/v1/result/accept``
+``POST /document/v1/result/reject``
 
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
-* `userid` - user id of the user deleting the document. **Mandatory**
-* `documentid` - Date range. **Mandatory**
-* `request/results` - A JSON giving named entities and their values as corrected by the user **Mandatory**
-
-#### Response parameters
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errMsg` - Description of the error. **Optional**
+* `userId` - Requestor's user id. **Mandatory**
+* `request/documentId` - Unique ID of the document. **Mandatory**
 
 ```js
 {
-    "id": "api.extraction.updatedocumentresult", // unique API ID
+    "id": "api.document.result.reject", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
-        "userid": "", // requestor's user id
-        "documentid": "100000" // Document ID
+        "userid": "" // Requestor's user id
     }
-    "updaterequest":
-         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
+    "request":
+    {
+    "documentId":"ABCDSD2323232" // Unique ID of the document
+    }
 }
 ```
+#### Response parameters
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errMsg` - Description of the error. **Optional**
 
 ##### Response
-
-Status Code
-* 200 : if the request is successful.
-* 401 : In case of Authentication failure.
-* 400 : If the request not following the above structure.
-
-The response body structure will be : 
 
 ```js
 {
@@ -359,13 +337,9 @@ The response body structure will be :
     "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
     "params": {
         "resmsgid": "", // unique response message id (UUID)
-        "documentid":"", // ID of the document
-        "docstatus": "", // Document status
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
         "errmsg": "" // default English error message
     }
-    "result":
-         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
 }
 ```
