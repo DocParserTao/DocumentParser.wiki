@@ -9,8 +9,8 @@ This will also trigger the extraction process for the document
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
 * `userId` - user id of the user processing the document. **Mandatory**
-* `url` - Signed URL from container. **Mandatory**
-* `fileName` - Name of the file getting uploaded. **Mandatory**
+* `request/url` - Signed URL from container. **Mandatory**
+* `request/fileName` - Name of the file getting uploaded. **Mandatory**
 
 #### Response parameters
 * `documentId` - Document id. **Mandatory**
@@ -26,8 +26,12 @@ This will also trigger the extraction process for the document
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
-        "userid": "", // requestor's user id
-        "filestream": "", // byte stream of the file content
+        "userId": "" // requestor's user id
+    }
+    "request":
+    {
+    "url": "", // exact URL of the document given by the container
+    "fileName": "" // Name identifier for the file
     }
 }
 ```
