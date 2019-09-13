@@ -12,12 +12,6 @@ This will also trigger the extraction process for the document
 * `request/url` - Signed URL from container. **Mandatory**
 * `request/fileName` - Name of the file getting uploaded. **Mandatory**
 
-#### Response parameters
-* `documentId` - Document id. **Mandatory**
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errMsg` - Description of the error. **Optional**
-
 ```js
 {
     "id": "api.extraction.addDocument", // unique API ID
@@ -36,14 +30,13 @@ This will also trigger the extraction process for the document
 }
 ```
 
+#### Response parameters
+* `documentId` - Document id. **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errMsg` - Description of the error. **Optional**
+
 ##### Response
-
-Status Code
-* 200 : if the request is successful.
-* 401 : In case of Authentication failure.
-* 400 : If the request not following the above structure.
-
-The response body structure will be : 
 
 ```js
 {
@@ -72,13 +65,6 @@ The response body structure will be :
 * `request/offset` - used for pagination **Optional**
 * `request/fields` - What metadata to be returned **Optional**
 
-#### Response parameters
-* `result/documents` - List of documents with Document id, File Name, Status. **Mandatory**
-* `result/count` - # of documents. **Mandatory**
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errMsg` - Description of the error. **Optional**
-
 ```js
 {
     "id": "api.document.search", // unique API ID
@@ -98,14 +84,14 @@ The response body structure will be :
 }
 ```
 
+#### Response parameters
+* `result/documents` - List of documents with Document id, File Name, Status. **Mandatory**
+* `result/count` - # of documents. **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errMsg` - Description of the error. **Optional**
+
 ##### Response
-
-Status Code
-* 200 : if the request is successful.
-* 401 : In case of Authentication failure.
-* 400 : If the request not following the above structure.
-
-The response body structure will be : 
 
 ```js
 {
@@ -118,12 +104,13 @@ The response body structure will be :
         "err": "", // error code if any
         "errmsg": "" // default English error message
     }
-    "documents":{
+    "result":{"documents":
          [
-               {"documentid":"100000","filename":"abc_1234.pdf","foldername":"abc/xyz","status":"processed"},
+               {"documentid":"100000","filename":"abc_1234.pdf","foldername":"abc/xyz","status":"processed"}, // what fields to be returned will be specified in request/fields
                {"documentid":"100001","filename":"abc_7789.pdf","foldername":"abc/xyz","status":"processed"},
                {"documentid":"100002","filename":"abc_3412.pdf","foldername":"abc/xyz","status":"processed"},
-         ]
+         ],
+         "count": 3 // Number of documents
          }
 }
 ```
@@ -137,12 +124,6 @@ The response body structure will be :
 * `request/documentId` - Date range. **Mandatory**
 * `request/fields` - What metadata to be returned **Optional**
 
-#### Response parameters
-* `result/document` - Documents with requested meta data **Mandatory**
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errmsg` - Description of the error. **Optional**
-
 ```js
 {
     "id": "api.document.get", // unique API ID
@@ -153,17 +134,18 @@ The response body structure will be :
         "did": "", // device id
         "userId": "" // requestor's user id
     }
+    "request": { "documentId": "ABD23232", // Unique id of the document
+                 "fields": ["fileName","key","status","lastUpdateTime","uploadTime","vendorName"]} // Document meta data to be part of response object
 }
 ```
 
+#### Response parameters
+* `result/document` - Documents with requested meta data **Mandatory**
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errmsg` - Description of the error. **Optional**
+
 ##### Response
-
-Status Code
-* 200 : if the request is successful.
-* 401 : In case of Authentication failure.
-* 400 : If the request not following the above structure.
-
-The response body structure will be : 
 
 ```js
 {
@@ -174,11 +156,9 @@ The response body structure will be :
         "resmsgid": "", // unique response message id (UUID)
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
-        "errmsg": "" // default English error message
+        "errMsg": "" // default English error message
     }
-    "document":{
-         {"documentid":"100000","filename":"abc_1234.pdf","foldername":"abc/xyz","status":"processed"}
-         {"filecontent":<BYTE STREAM>}
+    "result":{"document":{"filename":"abc_1234.pdf","key":"asdasdsadasd21321adsda321sadsad","status":"processed","lastUpdateTime":"20190905191329.2323232","uploadTime":"20190905191329.2323232","vendorName":"ABC Pvt Ltd"}
          }
 }
 ```
@@ -191,11 +171,6 @@ The response body structure will be :
 * `userId` - user id of the user deleting the document. **Mandatory**
 * `request/documentId` - Date range. **Mandatory**
 
-#### Response parameters
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errMsg` - Description of the error. **Optional**
-
 ```js
 {
     "id": "api.document.discard", // unique API ID
@@ -204,20 +179,22 @@ The response body structure will be :
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
-        "userid": "", // requestor's user id
-        "documentId": "100000" // Document ID
+        "userid": "" // requestor's user id
+    }
+    "request":
+    {
+    "documentId":"ABDS232323" // Unique ID of the document
     }
 }
 ```
 
+#### Response parameters
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errMsg` - Description of the error. **Optional**
+
 ##### Response
 
-Status Code
-* 200 : if the request is successful.
-* 401 : In case of Authentication failure.
-* 400 : If the request not following the above structure.
-
-The response body structure will be : 
 ```js
 {
     "id": "", // unique API ID
@@ -238,38 +215,32 @@ The response body structure will be :
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
 * `userid` - user id of the user deleting the document. **Mandatory**
-* `documentid` - Date range. **Mandatory**
+* `request/documentId` - Date range. **Mandatory**
 * `request/results` - A JSON giving named entities and their values as corrected by the user **Mandatory**
-
-#### Response parameters
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errMsg` - Description of the error. **Optional**
 
 ```js
 {
-    "id": "api.extraction.updatedocumentresult", // unique API ID
+    "id": "api.document.result.update", // unique API ID
     "ver": "1.0", // API version
     "ts": 1567842942000, //timestamp in epoch format
     "params": {
         "tenant": "", // id of the tenant
         "did": "", // device id
-        "userid": "", // requestor's user id
-        "documentid": "100000" // Document ID
+        "userid": "" // Requestor's user id
     }
-    "updaterequest":
-         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
+    "request":
+    {
+    "documentId":"ABCDSD2323232", // Unique ID of the document
+    "results":
+     {"InvoiceNumber":"ABC12345","VendorName":"ABC Infotech","VendorAddress":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
 }
 ```
+#### Response parameters
+* `status` - 0 if failure, 1 if success. **Mandatory**
+* `err` - error code if failure. **Optional**
+* `errMsg` - Description of the error. **Optional**
 
 ##### Response
-
-Status Code
-* 200 : if the request is successful.
-* 401 : In case of Authentication failure.
-* 400 : If the request not following the above structure.
-
-The response body structure will be : 
 
 ```js
 {
@@ -278,14 +249,10 @@ The response body structure will be :
     "ts": "", // response timestamp YYYY-MM-DDThh:mm:ss+/-nn:nn
     "params": {
         "resmsgid": "", // unique response message id (UUID)
-        "documentid":"", // ID of the document
-        "docstatus": "", // Document status
         "status": "", // status of request e.g: successful, failed etc
         "err": "", // error code if any
         "errmsg": "" // default English error message
     }
-    "result":
-         {"Invoice Number":"ABC12345","Vendor Name":"ABC Infotech","Vendor Address":"123, DEF street, 1st cross, XYZ, Bangalore, India, 100001","LineItems":[{"Description":"14 inch TV from LG","Qty":"3","UnitPrice":"14,500","Tax":"2000"}],"Currency":"INR"}
 }
 ```
 
