@@ -1,10 +1,18 @@
+Comments -
+1. This service only deals with URLs and not with physical file upload/download. Orchestration happens at portal layer.
+2. Santosh to add a diagram to represent the rationale.
+
 # Introduction
 This wiki details the document extraction service API's
 
 ## Add Document
 
 ``POST /document/v1/add``
-This will also trigger the extraction process for the document
+This API will 
+1. queue the document for extraction pre-processing
+2. extract/create document metadata before pre-processing
+3. validations to be done before pre-processing
+4. Add an API for delete documents - Physical delete
 
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
@@ -33,8 +41,8 @@ This will also trigger the extraction process for the document
 #### Response parameters
 * `documentId` - Document id. **Mandatory**
 * `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errMsg` - Description of the error. **Optional**
+* `err` - error code if failure.
+* `errMsg` - Description of the error.
 
 ##### Response
 
@@ -46,20 +54,24 @@ This will also trigger the extraction process for the document
     "params": {
         "resmsgid": "", // unique response message id (UUID)
         "status": "", // status of request e.g: successful, failed etc
-        "err": "", // error code if any
-        "errmsg": "" // default English error message
+        "err": "", // Error code if any
+        "errMsg": "" // Error message
     }
-    "result":{"docId": "ABC1212" // unique document id}
+    "result":{
+    "docId": "ABC1212" // unique document id
+    "status": "" // Status returned by document processing}
 }
 ```
 
-## Search Document
-``POST /document/v1/search``
+## Find Documents
+``POST /document/v1/find``
+1. This API will be used to find/list documents based on indexed metadata at a file/document level
+2. The API will return a list of documents
 
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
 * `userId` - user id of the user searching documents. **Mandatory**
-* `request/filter` - Uploaded Date, Updated Date, Vendor ID, status **Optional**
+* `request/filters` - Uploaded Date, Updated Date, Vendor ID, status, etc., **Optional**
 * `request/sortBy` - Uploaded Date OR Last Updated Date OR status **Optional**
 * `request/limit` - # of records **Optional**
 * `request/offset` - used for pagination **Optional**
@@ -87,9 +99,6 @@ This will also trigger the extraction process for the document
 #### Response parameters
 * `result/documents` - List of documents with Document id, File Name, Status. **Mandatory**
 * `result/count` - # of documents. **Mandatory**
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errMsg` - Description of the error. **Optional**
 
 ##### Response
 
@@ -117,10 +126,12 @@ This will also trigger the extraction process for the document
 
 ## Get Document
 ``POST /document/v1/get``
+1. API will retrieve document metadata from a single document
+2. Response time should be in milliseconds
 
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
-* `userid` - user id of the user viewing the document. **Mandatory**
+* `userId` - user id of the user viewing the document. **Mandatory**
 * `request/documentId` - Date range. **Mandatory**
 * `request/fields` - What metadata to be returned **Optional**
 
@@ -141,9 +152,6 @@ This will also trigger the extraction process for the document
 
 #### Response parameters
 * `result/document` - Documents with requested meta data **Mandatory**
-* `status` - 0 if failure, 1 if success. **Mandatory**
-* `err` - error code if failure. **Optional**
-* `errmsg` - Description of the error. **Optional**
 
 ##### Response
 
@@ -163,8 +171,12 @@ This will also trigger the extraction process for the document
 }
 ```
 
-## Discard Document
+## Discard Documents
 ``POST /document/v1/discard``
+1. Document will be discarded from run-time storage
+2. This will allow only soft-delete of documents
+3. Create API for document restore
+4. Allow multiple documents
 
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
@@ -209,12 +221,16 @@ This will also trigger the extraction process for the document
 }
 ```
 
-## UpdateDocumentResult
-``POST /document/v1/result/update``
+## Update extraction Result
+``POST /extraction/v1/result/update``
+1. API to update extraction results
+2. Add API for update document metadata
+3. Version each modification
+4. 
 
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
-* `userid` - user id of the user deleting the document. **Mandatory**
+* `userId` - user id of the user deleting the document. **Mandatory**
 * `request/documentId` - Date range. **Mandatory**
 * `request/results` - A JSON giving named entities and their values as corrected by the user **Mandatory**
 
@@ -257,6 +273,7 @@ This will also trigger the extraction process for the document
 
 ## AcceptDocumentResult
 ``POST /document/v1/result/accept``
+1. API to accept user correction
 
 #### Request parameters
 * `tenant` - Tenant id. **Mandatory**
