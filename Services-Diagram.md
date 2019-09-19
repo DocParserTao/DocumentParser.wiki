@@ -7,4 +7,4 @@
 
 ## Document flow diagram
 
-![](https://github.com/DocParserTao/DocumentParser/blob/master/wiki/images/tapp_services_document_flow.png)
+![](https://github.com/DocParserTao/DocumentParser/blob/master/wiki/images/tapp_services_document_flow_2.png)
