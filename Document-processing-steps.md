@@ -21,9 +21,9 @@ The steps below are only the steps after a document is uploaded from a client to
 4. If a file does not have a file extension, those files also will not be processed further
 5. If a file is document, the file will be copied to a different folder to be converted to a .tiff image
 6. If a file is an image, following data will be collected:
-    /n a. size of the file
-    b. Image file extension
-    c. Quality of the image in terms of DPI
-    d. # of pages
-    e. Image width in terms of pixels both on Width and Height
+*     a. size of the file
+*     b. Image file extension
+*     c. Quality of the image in terms of DPI
+*     d. # of pages
+*     e. Image width in terms of pixels both on Width and Height
 7. 
