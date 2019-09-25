@@ -97,7 +97,8 @@ d. Export files
 
 The above steps will be processed by ABBYY without manual intervention (unattended). A max time limit for processing can be configured in ABBYY for this entire workflow. It also uses "Hot Folder", which is polled at regular intervals (configured) for incoming files
 
-Following setup should be done in ABBYY:
+Following setup should be done in ABBYY
+
 
 1a. A project should be uploaded to server (ABBYY app server). ** Note: ** This option is available only on Distributed and Distributed SDK versions. This is what will allow ABBYY FlexiCapture API to be used. APIs will still be used to fetch Document metadata from ABBYY
 1b. A project need not be uploaded to server also. In this case, APIs cannot be used
