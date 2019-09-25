@@ -24,3 +24,6 @@ Hot folders in ABBYY allows documents to be dropped in a folder and ABBYY will a
 4. Number of documents per batch
 
 ## Integration
+
+![](https://github.com/DocParserTao/DocumentParser/blob/master/wiki/images/ABBY_integration_sequence_1.png)
+
