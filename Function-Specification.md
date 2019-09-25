@@ -29,6 +29,7 @@ Key functionalities:
 
 
 > **Design Principle:** The whole point is non user intervention, so the functionality for user management should be minimal
+> **Point to think about for later** Communication channel with support team especially in a managed services use case. What if the business finds that the data posted/extracted by managed services team is incorrect, etc., the business users must be able to communicate to the support team OR a bot (FAQ) to respond to
 
 ## Tenant/Org Management
 
