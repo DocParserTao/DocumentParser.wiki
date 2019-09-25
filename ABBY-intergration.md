@@ -18,13 +18,16 @@ If customer has an existing ABBYY instance, export document definitions from exi
 > Q: can we import definitions in bulk or has to be done one at a time?
 
 > Q: do we need to set export format as XML if we want to use hot folder setup?
+No. If we go for hot folder and unattended ABBYY setup, export format could be .XML, or .Csv or .Xls. .XML or .CSV if preferred. I will check DB also and see if that's even more convenient. To retrieve document metadata, we are planning to use DB. Myself and Harshita would be exploring this option.
 
 ### Hot Folder Setup
 Hot folders in ABBYY allows documents to be dropped in a folder and ABBYY will automatically pick them up for processing. A poll interval should be configured to define the frequency of reading the folders for new documents. ABBYY will create one batch per poll interval, i.e all documents added between two polls are processed as one batch.
 
 > Q: can there be one hot folder per project or we can have only one per ABBYY installation? 
+Hot folder is set up at a project level. I don't think a hot folder can be set up globally for all projects
 
 > Q: is ABBYY intelligent enough to create a batch only if new documents are added since the last poll?
+Basically, it polls at a regular time interval (Which is configurable in ABBYY project setup). At each interval, whatever files it can take up for processing is created as one batch. The files are moved to a different folder the moment it is picked up.
 
 ## TAPP Configuration
 
