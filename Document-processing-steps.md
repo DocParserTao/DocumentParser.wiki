@@ -86,3 +86,26 @@ https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/
 
 # Information extraction (ABBYY)
 
+## ABBYY setup
+
+In ABBYY, an unattended workflow will be set up, which will
+
+a. Get input files from a folder
+b. Process extraction
+c. Skip Verification and Data verification stages
+d. Export files
+
+The above steps will be processed by ABBYY without manual intervention (unattended). A max time limit for processing can be configured in ABBYY for this entire workflow. It also uses "Hot Folder", which is polled at regular intervals (configured) for incoming files
+
+Following setup should be done in ABBYY:
+
+1. A project should be uploaded to server (ABBYY app server). ** Note: ** This option is available only on Distributed and Distributed SDK versions. This is what will allow ABBYY FlexiCapture API to be used. APIs will still be used to fetch Document metadata from ABBYY
+2. A project need not be uploaded to server also. In this case, APIs cannot be used
+3. If a project is not uploaded to server, "Enable Auto Export" option should be selected in project setup
+4. "Skip verification and data verification if percentage of characters need verification is equal or less than" should be set to 100% for verification to be skipped. This is also done at Project setup
+5. Processing stage should be selected as "Unattended" at Project setup (Workflow)
+6. At a document definition level, "Export Settings" has to be set. Export file format should be .XML, .CSV or .XLS. ** Note ** Any other export option (e.g. DB export, Sharepoint) is not preferable
+7. The export profile created for this purpose must be marked as "Critical". ** Note ** This option is required because, ABBYY allows more than one export settings. In such case, ABBYY ensure Critical export settings are always processed.
+7. Export setting should have a shared (UNC) path, if project is deployed on Server. Option of "Create 
+
+
