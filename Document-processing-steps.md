@@ -61,12 +61,15 @@ Skew Correction means rotation of image such that the texts are horizontally ali
 ## Binarization - 
 
 Binarization is the technique to convert colored images to Black & White. Most OCR engines use binarized image for the conversion. ABBYY uses Intelligent Background Filtering and Adaptive Binarization prior to OCR. Intelligent Background
-Filtering (IBF) separates text strings from any background noise. Adaptive Binarization uses different thresholds value depending on brightness of the background and the saturation of the black areas. These techniques can improve the recognition accuracy. Below images show the results of Intelligent Background Filtering (IBF) and Adaptive Binarization on images (source: ABBYY Website). First image shows the result of IBF and second image shows how Adaptive Binarization can lead to better clarity and hence better recognition accuracy.
+Filtering (IBF) separates text strings from any background noise. Adaptive Binarization uses different thresholds value depending on brightness of the background and the saturation of the black areas. These techniques can improve the recognition accuracy.
+There are other thresholding techniques for binarization e.g. AdaptiveGaussian, AdaptiveMean, globalMean, etc., Each technique works well with different images
 
 ## Noise Removal, Increase Contrast and Rotation of Image - 
 
 Noise Removal techniques can enhance the recognition accuracy as well. Different noise removal techniques can be explored and implemented. Increasing the contrast can also lead to better recognition accuracy. Rotation of Image is automatically managed by ABBYY but we can add the rotation part as one of the pre-processing step as well. Automatic orientation of image files can be detected in python and can be used to implement the rotation part.
 
+## Additional material
 
-
-
+Detailed information on image processing techniques are available here. Additional techniques could be configured and applied to images accordingly
+https://towardsdatascience.com/image-pre-processing-c1aec0be3edf
+https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_table_of_contents_imgproc/py_table_of_contents_imgproc.html
