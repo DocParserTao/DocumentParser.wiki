@@ -79,3 +79,4 @@ Key functionalities:
 4. Integration into tenant document system
 5. Telemetry back from the RPA system on the current document status
 6. MFA authentication
+7. Master Data Setup
