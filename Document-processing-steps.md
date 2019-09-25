@@ -99,13 +99,27 @@ The above steps will be processed by ABBYY without manual intervention (unattend
 
 Following setup should be done in ABBYY:
 
-1. A project should be uploaded to server (ABBYY app server). ** Note: ** This option is available only on Distributed and Distributed SDK versions. This is what will allow ABBYY FlexiCapture API to be used. APIs will still be used to fetch Document metadata from ABBYY
-2. A project need not be uploaded to server also. In this case, APIs cannot be used
+1a. A project should be uploaded to server (ABBYY app server). ** Note: ** This option is available only on Distributed and Distributed SDK versions. This is what will allow ABBYY FlexiCapture API to be used. APIs will still be used to fetch Document metadata from ABBYY
+1b. A project need not be uploaded to server also. In this case, APIs cannot be used
+2. All templates should be created and kept in the same server. A processing server should be set up on the same server. A processing station should be set up on the same server
 3. If a project is not uploaded to server, "Enable Auto Export" option should be selected in project setup
 4. "Skip verification and data verification if percentage of characters need verification is equal or less than" should be set to 100% for verification to be skipped. This is also done at Project setup
 5. Processing stage should be selected as "Unattended" at Project setup (Workflow)
-6. At a document definition level, "Export Settings" has to be set. Export file format should be .XML, .CSV or .XLS. ** Note ** Any other export option (e.g. DB export, Sharepoint) is not preferable
+6. At a document definition level, "Export Settings" has to be set. Export file format should be .XML, .CSV or .XLS. ** Note ** Any other export option (e.g. DB export, Sharepoint) is not preferable. If XML is selected, four checkboxes appear which will allow us to select more information in the XML to be exported. These information are required.
 7. The export profile created for this purpose must be marked as "Critical". ** Note ** This option is required because, ABBYY allows more than one export settings. In such case, ABBYY ensure Critical export settings are always processed.
-7. Export setting should have a shared (UNC) path, if project is deployed on Server. Option of "Create 
+8. Export setting should have a shared (UNC) path, if project is deployed on Server. If project is in Local drive, the path could also be an absolute path.
+9. Export condition should be set to "Errors are irrelevant". This will ensure all documents are exported regardless of how many errors are there in the extraction
+10. Export file/folder creation has four options. Option that creates folder for each batch should be selected.
+11. Exported filename should be same as source filename. This option is also available in the Export setting.
+12. At a project level, Import profile has to be set up.
+13. Import profile is where the Hot Folder will be set up. Hot folder path (absolute or UNC path) can be given
+14. Poll interval will be defined in this setting
 
+Following should be done on the server not in ABBYY
+
+1. Three folders for a. Input ("Hot Folder"), b. Errors and c. Export will be created
+2. If project is uploaded to server, then the folders should be a network/shared path
+3. Full control permissions on the ABBYY user should be provided on the folders.
+
+The above settings should be done in ABBY and on the server to process the documents automatically
 
