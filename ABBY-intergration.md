@@ -15,19 +15,20 @@ Create a new project in the new ABBYY instance. _**Project Id**_ has to be captu
 ### Document Definitions
 If customer has an existing ABBYY instance, export document definitions from existing ABBYY installation and import into new ABBYY instance. Else, document definitions should be created afresh in the new ABBYY instance.
 
-> Q: can we import definitions in bulk or has to be done one at a time?
+> Q: can we import document definitions in bulk or has to be done one at a time?
+> A: If the projects and templates are compatible from source to target, we don't even have to import I guess. We will have upload one project to the server. I will confirm with Harshita.
 
 > Q: do we need to set export format as XML if we want to use hot folder setup?
-No. If we go for hot folder and unattended ABBYY setup, export format could be .XML, or .Csv or .Xls. .XML or .CSV if preferred. I will check DB also and see if that's even more convenient. To retrieve document metadata, we are planning to use DB. Myself and Harshita would be exploring this option.
+> A: No. If we go for hot folder and unattended ABBYY setup, export format could be .XML, or .Csv or .Xls. .XML or .CSV if preferred. I will check DB also and see if that's even more convenient. To retrieve document metadata, we are planning to use DB. Myself and Harshita would be exploring this option.
 
 ### Hot Folder Setup
 Hot folders in ABBYY allows documents to be dropped in a folder and ABBYY will automatically pick them up for processing. A poll interval should be configured to define the frequency of reading the folders for new documents. ABBYY will create one batch per poll interval, i.e all documents added between two polls are processed as one batch.
 
 > Q: can there be one hot folder per project or we can have only one per ABBYY installation? 
-Hot folder is set up at a project level. I don't think a hot folder can be set up globally for all projects
+> A: Hot folder is set up at a project level. I don't think a hot folder can be set up globally for all projects
 
 > Q: is ABBYY intelligent enough to create a batch only if new documents are added since the last poll?
-Basically, it polls at a regular time interval (Which is configurable in ABBYY project setup). At each interval, whatever files it can take up for processing is created as one batch. The files are moved to a different folder the moment it is picked up.
+> A: Basically, it polls at a regular time interval (Which is configurable in ABBYY project setup). At each interval, whatever files it can take up for processing is created as one batch. The files are moved to a different folder the moment it is picked up. In the next poll, whatever files it sees, it puts it into one batch and moves them away. So, it basically doesn't care if it's old document or new document. Whatever files it sees in the polling folder, it creates a single batch.
 
 ## TAPP Configuration
 
@@ -42,8 +43,8 @@ Following configurations should be done in TAPP for enabling ABBYY integration:
 
 ![](https://github.com/DocParserTao/DocumentParser/blob/master/wiki/images/ABBY_integration_sequence_1.png)
 
-> Q: does GetDocuments API return the file name so that we can map ABBYY's document id to document metadata in TAPP using the file name?
-
+> Q: does GetDocument API return the file name so that we can map ABBYY's document id to document metadata in TAPP using the file name?
+> A: No. GetDocument API doesn't return source file name. But the way to link this up is that we must know when the source file was dropped into the hot folder. Based on that we need to find which batch was created during this time and get the document ID based on document metadata. There is a DB table "BatchItem" in the ABBYY's SQL Server DB. It has couple of blob stores. We need to check if the blobs are nothing but the documents. This way, we should be able to pull the ABBYY's document ID. Also, we need to see how much of importance does ABBYY's document ID have for us.
 
 ### Alternate and Exception flows
 
@@ -54,5 +55,6 @@ Following configurations should be done in TAPP for enabling ABBYY integration:
 3. If document processing in ABBYY fails
 4. If document processing in ABBYY takes very long time
 
+> A: The entire polling tasks, failures, etc., are being logged into to a table in SQL Server. It is more of a log. We must write some parsers to get meaning out of these logs to notify ourselves with failures in ABBYY.
 
 
