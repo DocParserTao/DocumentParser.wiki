@@ -21,5 +21,6 @@ Hot folders in ABBYY allows documents to be dropped in a folder and ABBYY will a
 1. Project Id configuration
 2. Hot Folder location
 3. Poll interval
+4. Number of documents per batch
 
 ## Integration
