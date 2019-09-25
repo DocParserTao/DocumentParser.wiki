@@ -55,6 +55,10 @@ Following configurations should be done in TAPP for enabling ABBYY integration:
 3. If document processing in ABBYY fails
 4. If document processing in ABBYY takes very long time
 
-> A: The entire polling tasks, failures, etc., are being logged into to a table in SQL Server. It is more of a log. We must write some parsers to get meaning out of these logs to notify ourselves with failures in ABBYY.
+> 1 A: The entire polling tasks, failures, etc., are being logged into to a table in SQL Server. It is more of a log. We must write some parsers to get meaning out of these logs to notify ourselves with failures in ABBYY.
 
+> 2 A: Based on expected time interval and by when the document was uploaded, we need to look for results in the o/p folder with some buffer and get notified
 
+> 3 A: If document processing failed, there won't be any o/p and have to restart or move the source file to a non-processed folder
+
+> 4 A: Document processing time can be given a time limit. After which ABBYY fails
