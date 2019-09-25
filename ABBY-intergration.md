@@ -1,6 +1,5 @@
-## Setup and Onboarding
-
-**Scenario**: Customer has an existing ABBYY instance with defined projects and document definitions. As part of migration to TAPP, a new ABBYY instance will need to be installed and setup the projects, document definitions and other configurations.
+## ABBYY Setup and Onboarding
+As part of migration to TAPP, a new ABBYY instance will need to be installed and setup the projects, document definitions and other configurations.
 
 ### Project
 Create a new project in the new ABBYY instance. _**Project Id**_ has to be captured and associate it with the tenant in TAPP.
@@ -16,5 +15,10 @@ Hot folders in ABBYY allows documents to be dropped in a folder and ABBYY will a
 > Q: should the hot folder setup done once per project or batch or document definition?
 
 > Q: is ABBYY intelligent enough to create a batch only if new documents are added since the last poll?
+
+## TAPP Configuration
+
+1. Project Id configuration
+2. Hot Folder location
 
 ## Integration
