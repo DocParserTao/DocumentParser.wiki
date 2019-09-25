@@ -32,7 +32,7 @@ The steps below are only the steps after a document is uploaded from a client to
 *     j. Uploaded object type - Folder, Compressed file (if it is .zip, .gz, etc.,), files
 *     k. Uploaded object size - Aggregate file size or folder size or compressed file size
 *     l. Uploaded compressed file type - This will have value only for compressed files
-7. The image file will be dropped to a folder where image processing will be done
+7. The image file will be moved (physically removed from source and copied to dest) to a folder where image processing will be done
 8. Update the status as "Image processing stage in progress"
 
 
@@ -83,4 +83,6 @@ https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/
 4. Extraction feasible or not - Based on template associated OR image similarity (Input document will be compared with already extracted documents based on invoice structure only based on 1st page content.
 
 **Note:** OpenCV provides SSIM algorithm to extract only the boundaries in an image/photo. Using this info, two images can be compared. Only problem with this technique is that the image dimension has to be exactly same for both the images)
+
+# Information extraction (ABBYY)
 
