@@ -37,6 +37,7 @@ The steps below are only the steps after a document is uploaded from a client to
 
 
 # Image cleansing (Optional with ABBYY)
+Following are some of the image processing steps that can be applied. Once the image processing is completed, the file will be moved to a different folder for information extraction.
 
 ## Image re-scaling -
 
@@ -73,3 +74,13 @@ Noise Removal techniques can enhance the recognition accuracy as well. Different
 Detailed information on image processing techniques are available here. Additional techniques could be configured and applied to images accordingly
 https://towardsdatascience.com/image-pre-processing-c1aec0be3edf
 https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_table_of_contents_imgproc/py_table_of_contents_imgproc.html
+
+# Image/Document classification (Optional with ABBYY)
+
+1. Document type (Invoice, PO, Resume, etc.,) classification
+2. Complex or Simple - Based on # of pages, # of fields
+3. Low or High quality image
+4. Extraction feasible or not - Based on template associated OR image similarity (Input document will be compared with already extracted documents based on invoice structure only based on 1st page content.
+
+**Note:** OpenCV provides SSIM algorithm to extract only the boundaries in an image/photo. Using this info, two images can be compared. Only problem with this technique is that the image dimension has to be exactly same for both the images)
+
