@@ -32,6 +32,41 @@ The steps below are only the steps after a document is uploaded from a client to
 *     j. Uploaded object type - Folder, Compressed file (if it is .zip, .gz, etc.,), files
 *     k. Uploaded object size - Aggregate file size or folder size or compressed file size
 *     l. Uploaded compressed file type - This will have value only for compressed files
-7. The image file will be dropped to a folder for image processing steps
+7. The image file will be dropped to a folder where image processing will be done
 8. Update the status as "Image processing stage in progress"
+
+
+# Image cleansing (Optional with ABBYY)
+
+## Image re-scaling -
+
+From ABBYY’s website, the optimal image resolution for their OCR to work best is
+described below:
+* For regular texts (font size 8-10 points) it is recommended to use 300 dpi
+resolution for OCR. The reason is that all ABBYY technologies are tuned for that
+resolution.
+* If scans have a smaller resolution, for example 200 dpi, then 10 point font will be
+too small. To compensate the “missing” pixels, the image will be scaled internally
+(up to 400 dpi). Low image quality (i.e. resolution) may lead to not only quality but also
+speed degradation as uncertainty in character picture produces more recognition
+variants to process.
+* For smaller font text sizes (8 points or smaller) we recommend to use A
+400-600 dpi resolution. Hence, we should try approaches to rescale the images/PDFs to at least maintain
+300-400 DPI.
+
+## Skew Correction - 
+
+Skew Correction means rotation of image such that the texts are horizontally aligned. ABBYY does automatic deskewing for the images. “In order to improve OCR quality, FineReader Engine deskews the image automatically. You may turn off automatic skew correction by setting PrepareImageMode.CorrectSkewMode = 0” This is the sample results after skew correction. The right hand side image is the result after skew correction (source: ABBYY Website).
+
+## Binarization - 
+
+Binarization is the technique to convert colored images to Black & White. Most OCR engines use binarized image for the conversion. ABBYY uses Intelligent Background Filtering and Adaptive Binarization prior to OCR. Intelligent Background
+Filtering (IBF) separates text strings from any background noise. Adaptive Binarization uses different thresholds value depending on brightness of the background and the saturation of the black areas. These techniques can improve the recognition accuracy. Below images show the results of Intelligent Background Filtering (IBF) and Adaptive Binarization on images (source: ABBYY Website). First image shows the result of IBF and second image shows how Adaptive Binarization can lead to better clarity and hence better recognition accuracy.
+
+## Noise Removal, Increase Contrast and Rotation of Image - 
+
+Noise Removal techniques can enhance the recognition accuracy as well. Different noise removal techniques can be explored and implemented. Increasing the contrast can also lead to better recognition accuracy. Rotation of Image is automatically managed by ABBYY but we can add the rotation part as one of the pre-processing step as well. Automatic orientation of image files can be detected in python and can be used to implement the rotation part.
+
+
+
 
