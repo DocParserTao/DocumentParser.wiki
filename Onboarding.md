@@ -11,8 +11,15 @@ On-boarding of a Tenant/Client involves the following major steps:
 
 # Configuration of TAPP Settings
 
+It involves the following:
+1. Document related settings
+2. Data security
+3. Throttling
+4. Specific app related settings
+5. 
+
 # User Management
 
 # Import Master Data
 
-# Certify Onboarding
+# Certify On-boarding
