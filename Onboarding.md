@@ -88,6 +88,42 @@ Key functionalities:
 
 # User Management
 
-# Import Master Data
+**Note** In a managed services instance, client users would be added only to view dashboards and billing information. Internal users will do the processing
+
+## Functional Groups
+Following are the functional groups to which users will have access to:
+1. Document Upload
+2. Document Processing
+3. Document Verification
+4. Post Processing Function
+5. Reports and Dashboards
+6. Configurations and Settings
+7. Billing and Support related information
+
+## Roles
+Following are the roles that will have access to various functions mentioned above:
+1. System Admin
+2. Processing Clerk
+   1. Document Upload
+   2. Document Processing
+   3. Document Verification
+   4. Post Processing Function
+3. Configuration Manager
+   1. Configurations and Settings
+4. Analytics User
+   1. Reports and Dashboards
+5. Finance Control
+   1. Billing and Support related information
+
+**Note** Custom roles can be added based on client request.
+
+## Users
+1. Users may not be added in the application. Instead, enterprise will map the role of their internal users in their AD and the role will be passed for authorization
+2. Authentication will be done by enterprise's single sign on system.
+
+# Master Data Setup
+
+
 
 # Certify On-boarding
+
