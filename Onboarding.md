@@ -133,3 +133,14 @@ Master data setup will be of the following types:
 
 # Certify On-boarding
 
+On-boarding process must be documented well.
+Following documents are required for certifying that on-boarding is complete:
+
+1. TAPP settings checklist
+2. Test automation scripts
+3. Manual test cases
+4. Test results
+
+These documents must be signed off before certifying that on-boarding is completed
+
+
