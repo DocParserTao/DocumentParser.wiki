@@ -88,16 +88,11 @@ https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/
 
 ## ABBYY setup
 
-In ABBYY, an unattended workflow will be set up, which will
+Projects and templates have to be migrated from client environment. Project and template settings have to be customized to define an unattended workflow in ABBYY, which will take the process from a dedicated folder, extract structured info based on templates, export the results, which can be used for verification
 
-a. Get input files from a folder
-b. Process extraction
-c. Skip Verification and Data verification stages
-d. Export files
+The above steps in ABBYY will be done without manual intervention. A max time limit for processing can be configured in ABBYY for this entire workflow. It also uses "Hot Folder", which is polled at regular intervals (configured) for incoming files
 
-The above steps will be processed by ABBYY without manual intervention (unattended). A max time limit for processing can be configured in ABBYY for this entire workflow. It also uses "Hot Folder", which is polled at regular intervals (configured) for incoming files
-
-Following settings should be done in ABBYY projects and templates
+Following settings should be done in ABBYY projects and templates to set the Unattended workflow
 
 ### Project settings
 
