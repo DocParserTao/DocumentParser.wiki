@@ -46,15 +46,45 @@ Following should be done on the server not in ABBYY
 2. If project is uploaded to server, then the folders should be a network/shared path
 3. Full control permissions on the ABBYY user should be provided on the folders.
 
+# Configuration of TAPP settings
 
-# Configuration of TAPP Settings
+Key Stakeholders:
 
-It involves the following:
-1. Document related settings
-2. Data security
-3. Throttling
-4. Specific app related settings
-5. 
+1. Tenant admin
+2. Infra management team
+3. Process management team
+4. Policy management team
+
+Key functionalities:
+
+1. Only configure policies for the tenant
+
+**Infra Management**
+1. No of documents that can be processed per day/month
+2. Max no of documents that can be processed per day
+3. Maximum number of pages per document
+4. Number of days to store in runtime storage
+5. Max time to process a single document
+6. Max number of documents in a single batch (or folder or a zip file)
+7. Setup upload process
+    1. Via signed URL
+    2. Secure client (e.g. Azure Client)
+    3. Mailbox (Recommended)
+8. Isolated data storage settings - URL of the root folder?
+
+**Policy Management**
+1. Encryption key for runtime storage (Private) - This is to encrypt data at rest
+2. Financial information can be stored OR erased OR anonymized
+3. Fields to be extracted
+3. Fields to be erased
+4. Fields to be anonymized
+
+**Process Management**
+1. Email IDs for notification for batch extraction failure
+2. Email IDs for notification for throttling limit exceeded
+3. Email IDs for notification for exceeding max number of pages, per day document limit
+4. Maximum no of API calls in a day, month
+5. Cost of processing per page
 
 # User Management
 
