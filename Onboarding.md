@@ -123,7 +123,13 @@ Following are the roles that will have access to various functions mentioned abo
 
 # Master Data Setup
 
+Master data setup will be of the following types:
 
+1. Application master data - This will be setup within the application and will be used only in our application. Some of the master data are:
+    1. User Roles
+    2. Application Functional Groups
+2. Enterprise master data - This will be data maintained by the enterprise in a single source of truth. Examples are vendor names, vendor address, product catalogue, etc.,
+3. Global Reference data - This will be data like a. addresses/postal codes of a country, b. First name and Last names in a country, c. Postal Code to Lat/Lon coordinates mapping, Country/State/Province codes etc.,  ** Note ** This data need to be purchased from data providers, only if required. Having such external addresses could improve extraction accuracy. But lot of enterprises might have already subscribed and can be used as part of enterprise master data
 
 # Certify On-boarding
 
