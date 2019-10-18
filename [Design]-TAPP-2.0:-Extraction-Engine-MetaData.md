@@ -22,3 +22,23 @@ The different levels for MeatData are as follows:
 * userStatus: Uploaded / Processing / Complete / Partial Complete
 * internalStatus: Status for internal tracking.
 
+## Batch Level:
+
+A sample batch upload can be of following structure:
+> 123.zip: 5 PDFs, 4 JPEGS <br>
+> 234.zip: 2 PDFs, 6 JPEGs <br>
+> XYZ.PDF <br>
+> 1234.JPEG <br>
+> 112.TIFF <br>
+
+This batch has a total of 5 files, out of them two are zipped ones and 3 are individual files.
+* totalCount: Number of Files in the batch (5)
+* totalBatchSize: 17MB
+* batchContent : Composite Data Structure {Extn, Count, Size}
+<br>{zip: (2, 12MB); PDF: (1, 2MB); JPEG: (1, 0.7 MB); TIFF: (1, 2.3MB)}
+
+**At this moment, files are extracted from the zipped folders.**
+* totalFileCount : 20
+* batchFileContent: Composite Data Structure {Extn, Count, Size}
+<br>{PDF: (8, 12MB); JPEG: (11, 3.7 MB); TIFF: (1, 2.3MB)}
+* countNotSupportedFiles: 1 (if we don’t support TIFF)
