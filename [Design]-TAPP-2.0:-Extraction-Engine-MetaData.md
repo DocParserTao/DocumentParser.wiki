@@ -42,3 +42,18 @@ This batch has a total of 5 files, out of them two are zipped ones and 3 are ind
 * batchFileContent: Composite Data Structure {Extn, Count, Size}
 <br>{PDF: (8, 12MB); JPEG: (11, 3.7 MB); TIFF: (1, 2.3MB)}
 * countNotSupportedFiles: 1 (if we don’t support TIFF)
+
+## File Level:
+
+* fileName: Original Name of the file 
+* fileType: (JPEG) 
+* isImage: YES/NO
+* fileSize: (0.7 MB)
+* fullPath: (./1234.JPEG)
+* batchId
+* UID: System generated UniqueID for file
+* fileURI
+* pngFileLink: Link to the created PNG file for display
+* jpegFileLink: Links to the created JPEG files for processing (individual JPEGS will be generated for different pages in the PDF)
+<br>[XYZ_1.JPEG,  XYZ_2.JPEG, XYZ_3.JPEG]
+
