@@ -125,10 +125,22 @@ At this point, we have converted the file into different formats and pre-process
 
 ## Region Level:
 
-The region level attributes are extracted after pre-processing and OCR.
+The region level attributes are extracted after pre-processing/OCR/Modeling. There can be multiple regions in a page. Regions are divided into 5 categories based on it's content. These categories are based on the entities that are present in the region. The tentative list of regions are as follows:
 
-* regionId: Unique ID
+**InvoiceRegion**: PO Number, Invoice Number, Invoice Date
+
+**VendorRegion**: Vendor/Entity Name, Vendor/Entity Address, Vendor/Entity PAN/GSTIN, Currency
+
+**AmountRegion**: Currency,Total Amount
+
+**AddressRegion**: Vendor/Entity Address, Mail To Address/Bill To Address, Ship To Address
+
+**LineItemRegion**: Item Number, Item Description, Item Quantity, Taxes(CGST,IGST,SGST), Unit Price, Value Of Service, Taxable Value, Freight, Discount
+
+* regionId: list of IDs identifying the region type (There can be multiple region type associated with a particular region)
 * pageId: 
+
+### Region as an Image:
 * leftMargin: Border Attributes (Percentage or Absolute)
 * rightMargin: Border Attributes (Percentage or Absolute)
 * topMargin: Border Attributes (Percentage or Absolute)
@@ -139,21 +151,52 @@ The region level attributes are extracted after pre-processing and OCR.
 * aspectRatio: OpenCV
 * area: OpenCV
 * perimeter: OpenCV
-* compactness: OpenCV
+* compactness: OpenCV (Measures how text is distributed in the region)
 * solidity: OpenCV
 * eccentricity: OpenCV
 * strokeWidth: OpenCV
 * occupyRate: OpenCV
 * orientationOfContent:
+
+### Region as Text:
 * countOfTokens:
 * countOfLines:
 * regionType: (Text / Image)
+* regionFont
+* containsImage: YES/NO
+
+### Region (Statistical Measure):
+These metadata stores the historical region metadata values
+* meanLeftMargin: Border Attributes (Percentage or Absolute)
+* meanRightMargin: Border Attributes (Percentage or Absolute)
+* meanTopMargin: Border Attributes (Percentage or Absolute)
+* meanBottomMargin: Border Attributes (Percentage or Absolute)
+* meanHeight:
+* meanWidth:
+* meanArea: OpenCV
+* meanPerimeter: OpenCV
+* meanOccupyRate: OpenCV
+* meanCountOfTokens:
+* meanCountOfLines:
+* varLeftMargin: Border Attributes (Percentage or Absolute)
+* varRightMargin: Border Attributes (Percentage or Absolute)
+* varTopMargin: Border Attributes (Percentage or Absolute)
+* varBottomMargin: Border Attributes (Percentage or Absolute)
+* varHeight:
+* varWidth:
+* varArea: OpenCV
+* varPerimeter: OpenCV
+* varOccupyRate: OpenCV
+* varCountOfTokens:
+* varCountOfLines:
+* meanEntityScore: Mean of model confidence score and OCR accuracy for entities
+* varEntityScore: Variance of model confidence score and OCR accuracy for entities
 
 #### Derived from Model/OCR Engine:
 
 * entityPresent: YES/NO
 * entityIDs: Entity IDs in the region
-* identifiedEntities: List of entities identified in the Region. For example, in a single region, there can be multiple entities like InvoiceNumber, DateOfIssue
+* identifiedEntities: List of entities with their **confidence score and average OCR accuracy** in the Region. For example, in a single region, there can be multiple entities like InvoiceNumber, DateOfIssue
 
 ## Entity Level:
 
